@@ -20,13 +20,37 @@ public class Order
 {
     public int Id { get; set; }
     public int CustomerId { get; set; }
+    public Customer? Customer { get; set; }
     public int HubId { get; set; }
+    public Hub? Hub { get; set; }
+    public int? VoucherId { get; set; }
+    public Voucher? Voucher { get; set; }
+
     public OrderStatus Status { get; internal set; } = OrderStatus.Placed;
     public string PaymentMethodCode { get; set; } = "";
+    public string DeliveryAddress { get; set; } = "";
+    public decimal DistanceKm { get; set; }
+
+    // Price breakdown (FR21): every component is stored so the total can be reproduced.
+    public decimal Subtotal { get; set; }
+    public decimal QuietDiscount { get; set; }
+    public decimal VoucherDiscount { get; set; }
+    public decimal DeliveryFee { get; set; }
+    public decimal RushSurcharge { get; set; }
+    public decimal RainSurcharge { get; set; }
     public decimal Total { get; set; }
+
+    // Snapshot (BR17): time, hub load and rain flag at placement.
     public DateTime PlacedAt { get; set; }
+    public int SnapActiveOrders { get; set; }
+    public int SnapCapacity { get; set; }
+    public bool SnapHeavyRain { get; set; }
+
     public int? AssignedShipperId { get; set; }
     public bool CashCollected { get; set; }
+
+    public List<OrderLine> Lines { get; set; } = new();
+    public Payment? Payment { get; set; }
     public List<OrderStatusHistory> History { get; set; } = new();
 
     public bool IsCashOnDelivery => PaymentMethodCode == PaymentCodes.CashOnDelivery;
