@@ -1,0 +1,81 @@
+@model UsersPageModel
+@{
+    ViewData["Title"] = "Users";
+    var editing = Model.Form.Id is not null;
+}
+<div class="sb-eyebrow">PLATFORM CONTROLS</div>
+<h1 class="sb-h1">User accounts</h1>
+<p class="text-muted">Create Kitchen Staff, Shippers and Admins. Customers register themselves. Deactivated users cannot log in; their past orders stay linked.</p>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="sb-card overflow-hidden">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="sb-thead"><tr><th>Name</th><th>Login</th><th>Role</th><th>Hub</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                    @foreach (var u in Model.Users)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@u.FullName</td>
+                            <td class="small">@u.Identifier</td>
+                            <td>@u.Role</td>
+                            <td class="small">@u.HubName</td>
+                            <td>@(u.IsActive ? "Active" : "Inactive")</td>
+                            <td class="text-end text-nowrap">
+                                <a class="btn btn-sm sb-btn-outline" asp-action="Index" asp-route-editId="@u.Id">Edit</a>
+                                @if (u.IsActive)
+                                {
+                                    <form asp-action="Deactivate" method="post" class="d-inline"><input type="hidden" name="id" value="@u.Id" /><button class="btn btn-sm sb-btn-danger">Deactivate</button></form>
+                                }
+                                else
+                                {
+                                    <form asp-action="Reactivate" method="post" class="d-inline"><input type="hidden" name="id" value="@u.Id" /><button class="btn btn-sm sb-btn-outline">Reactivate</button></form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="sb-card p-4">
+            <h2 class="h4 mb-3">@(editing ? "Edit account" : "Create staff account")</h2>
+            <form asp-action="Save" method="post">
+                <input type="hidden" name="Id" value="@Model.Form.Id" />
+                <label class="form-label small fw-semibold">Full name</label>
+                <input class="form-control mb-3" name="FullName" value="@Model.Form.FullName" />
+                @if (!editing)
+                {
+                    <label class="form-label small fw-semibold">Role</label>
+                    <select class="form-select mb-3" name="Role">
+                        <option value="KitchenStaff" selected="@(Model.Form.Role == "KitchenStaff")">Kitchen Staff</option>
+                        <option value="Shipper" selected="@(Model.Form.Role == "Shipper")">Shipper</option>
+                        <option value="Admin" selected="@(Model.Form.Role == "Admin")">Admin</option>
+                    </select>
+                    <label class="form-label small fw-semibold">Username (login)</label>
+                    <input class="form-control mb-3" name="Identifier" value="@Model.Form.Identifier" />
+                    <label class="form-label small fw-semibold">Password (at least 8 characters)</label>
+                    <input class="form-control mb-3" type="password" name="Password" />
+                }
+                else
+                {
+                    <div class="small text-muted mb-3">Login: <strong>@Model.Form.Identifier</strong> (@Model.Form.Role)</div>
+                }
+                <label class="form-label small fw-semibold">Hub (Kitchen Staff and Shippers)</label>
+                <select class="form-select mb-3" name="HubId">
+                    <option value="">-- none --</option>
+                    @foreach (var h in Model.Hubs.Where(h => h.IsActive))
+                    {
+                        <option value="@h.Id" selected="@(Model.Form.HubId == h.Id)">@h.Name</option>
+                    }
+                </select>
+                <button class="btn sb-btn w-100">Save account</button>
+                @if (editing) { <a class="btn sb-btn-outline w-100 mt-2" asp-action="Index">New account instead</a> }
+            </form>
+        </div>
+    </div>
+</div>

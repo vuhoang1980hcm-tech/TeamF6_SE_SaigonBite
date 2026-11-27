@@ -24,3 +24,9 @@ dotnet run --project src/SaigonBite.Web
 ```
 Then open http://localhost:5080 . The database `SaigonBite` is created on SQL Server LocalDB and filled with demo data at start-up.
 Demo logins (password `Password1!`): `admin`, `kitchen1`, `shipper1`, customer `0901234567`, tourist `P1234567`.
+
+## Features (UC1-UC6)
+Customers: register (local / tourist), browse hubs and menus, checkout with price breakdown, pay, track, edit while Placed, cancel.
+Kitchen Staff: confirm / prepare / ready / reject. Shippers: pick up / delivered (COD cash) / failed.
+Admin: hubs and heavy-rain flag, orders (cancel Confirmed, assign shipper), users, menu and brands, vouchers.
+Not built yet: reports R1 / R2, English-Vietnamese toggle.

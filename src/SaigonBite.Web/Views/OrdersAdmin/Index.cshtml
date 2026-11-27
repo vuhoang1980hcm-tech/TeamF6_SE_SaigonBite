@@ -1,0 +1,46 @@
+@model AdminOrdersModel
+@{ ViewData["Title"] = "Orders"; }
+<div class="sb-eyebrow">PLATFORM CONTROLS</div>
+<h1 class="sb-h1">Orders</h1>
+<p class="text-muted">The latest 50 orders. Admins can cancel a Confirmed order and assign a shipper to a Ready order.</p>
+
+<div class="sb-card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead class="sb-thead"><tr><th>Order</th><th>Hub</th><th>Customer</th><th>Status</th><th class="text-end">Total</th><th>Shipper</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var o in Model.Orders)
+            {
+                var hubShippers = Model.Shippers.Where(s => s.HubId == o.HubId).ToList();
+                <tr>
+                    <td class="fw-semibold">#@o.Number</td>
+                    <td>@o.Hub?.Name</td>
+                    <td>@o.Customer?.FullName</td>
+                    <td><span class="sb-badge @Ui.StatusClass(o.Status)">@Ui.StatusText(o.Status)</span></td>
+                    <td class="text-end">@Fmt.Vnd(o.Total)</td>
+                    <td>@(o.AssignedShipperId is int sid ? Model.Shippers.FirstOrDefault(s => s.Id == sid)?.Name ?? ("#" + sid) : "-")</td>
+                    <td class="text-end text-nowrap">
+                        @if (o.Status == OrderStatus.Confirmed)
+                        {
+                            <form asp-action="Cancel" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@o.Id" />
+                                <button class="btn btn-sm sb-btn-danger">Cancel</button>
+                            </form>
+                        }
+                        @if (o.Status == OrderStatus.Ready)
+                        {
+                            <form asp-action="Assign" method="post" class="d-inline-flex gap-1">
+                                <input type="hidden" name="id" value="@o.Id" />
+                                <select class="form-select form-select-sm" name="shipperId">
+                                    @foreach (var s in hubShippers) { <option value="@s.Id" selected="@(s.Id == o.AssignedShipperId)">@s.Name</option> }
+                                </select>
+                                <button class="btn btn-sm sb-btn-outline">Assign</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

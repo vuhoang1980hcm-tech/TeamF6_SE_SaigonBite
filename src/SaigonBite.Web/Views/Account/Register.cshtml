@@ -1,0 +1,51 @@
+@model RegisterPageModel
+@{ ViewData["Title"] = "Register"; }
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="sb-card p-4">
+            <h1 class="h3 mb-3">Create an account</h1>
+            <ul class="nav nav-pills mb-3">
+                <li class="nav-item"><button type="button" class="nav-link sb-pill @(Model.Tab == "local" ? "active" : "")" data-bs-toggle="pill" data-bs-target="#tab-local">Local customer</button></li>
+                <li class="nav-item"><button type="button" class="nav-link sb-pill @(Model.Tab == "tourist" ? "active" : "")" data-bs-toggle="pill" data-bs-target="#tab-tourist">Foreign tourist</button></li>
+            </ul>
+            <div class="alert alert-info small">Demo: the simulated verification code is <strong>123456</strong> (it would normally arrive by SMS or email).</div>
+
+            <div class="tab-content">
+                <div class="tab-pane fade @(Model.Tab == "local" ? "show active" : "")" id="tab-local">
+                    <form asp-action="RegisterLocal" method="post">
+                        <label class="form-label small fw-semibold">Full name</label>
+                        <input class="form-control mb-3" name="FullName" value="@Model.Local.FullName" />
+                        <label class="form-label small fw-semibold">Vietnamese mobile number (10 digits, starts 03, 05, 07, 08 or 09)</label>
+                        <input class="form-control mb-3" name="Phone" value="@Model.Local.Phone" inputmode="numeric" />
+                        <label class="form-label small fw-semibold">Password (at least 8 characters)</label>
+                        <input class="form-control mb-3" type="password" name="Password" />
+                        <label class="form-label small fw-semibold">OTP code</label>
+                        <input class="form-control mb-3" name="Code" value="@Model.Local.Code" inputmode="numeric" />
+                        <button class="btn sb-btn w-100">Create account</button>
+                    </form>
+                </div>
+                <div class="tab-pane fade @(Model.Tab == "tourist" ? "show active" : "")" id="tab-tourist">
+                    <form asp-action="RegisterTourist" method="post">
+                        <label class="form-label small fw-semibold">Full name</label>
+                        <input class="form-control mb-3" name="FullName" value="@Model.Tourist.FullName" />
+                        <label class="form-label small fw-semibold">Passport number (6 to 9 letters or digits)</label>
+                        <input class="form-control mb-3" name="Passport" value="@Model.Tourist.Passport" />
+                        <label class="form-label small fw-semibold">Nationality</label>
+                        <input class="form-control mb-3" name="Nationality" value="@Model.Tourist.Nationality" />
+                        <label class="form-label small fw-semibold">Email</label>
+                        <input class="form-control mb-3" type="email" name="Email" value="@Model.Tourist.Email" />
+                        <div class="row g-3 mb-3">
+                            <div class="col-8"><label class="form-label small fw-semibold">Hotel (optional)</label><input class="form-control" name="Hotel" value="@Model.Tourist.Hotel" /></div>
+                            <div class="col-4"><label class="form-label small fw-semibold">Room</label><input class="form-control" name="Room" value="@Model.Tourist.Room" /></div>
+                        </div>
+                        <label class="form-label small fw-semibold">Password (at least 8 characters)</label>
+                        <input class="form-control mb-3" type="password" name="Password" />
+                        <label class="form-label small fw-semibold">Email code</label>
+                        <input class="form-control mb-3" name="Code" value="@Model.Tourist.Code" />
+                        <button class="btn sb-btn w-100">Create account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

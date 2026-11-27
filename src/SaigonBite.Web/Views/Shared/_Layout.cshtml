@@ -21,9 +21,25 @@
         <div id="mainNav" class="collapse navbar-collapse">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Order</a></li>
+                @if (User.IsInRole("Customer"))
+                {
+                    <li class="nav-item"><a class="nav-link" asp-controller="Order" asp-action="MyOrders">My orders</a></li>
+                }
+                @if (User.IsInRole("KitchenStaff"))
+                {
+                    <li class="nav-item"><a class="nav-link" asp-controller="Kitchen" asp-action="Index">Kitchen</a></li>
+                }
+                @if (User.IsInRole("Shipper"))
+                {
+                    <li class="nav-item"><a class="nav-link" asp-controller="Shipper" asp-action="Index">Shipper</a></li>
+                }
                 @if (User.IsInRole("Admin"))
                 {
-                    <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Hubs">Admin</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Hubs">Hubs</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="OrdersAdmin" asp-action="Index">Orders</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Users" asp-action="Index">Users</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="MenuAdmin" asp-action="Index">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Vouchers" asp-action="Index">Vouchers</a></li>
                 }
             </ul>
             <div class="d-flex align-items-center gap-2">
@@ -36,6 +52,7 @@
                 }
                 else
                 {
+                    <a class="btn btn-sm sb-btn-outline" asp-controller="Account" asp-action="Register">Register</a>
                     <a class="btn btn-sm sb-btn" asp-controller="Account" asp-action="Login">Log in</a>
                 }
             </div>

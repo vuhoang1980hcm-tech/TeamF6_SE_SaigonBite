@@ -1,0 +1,64 @@
+@model VouchersPageModel
+@{ ViewData["Title"] = "Vouchers"; }
+<div class="sb-eyebrow">PLATFORM CONTROLS</div>
+<h1 class="sb-h1">Vouchers</h1>
+<p class="text-muted">One voucher per order. Percent vouchers apply to the subtotal after the Quiet Kitchen discount and are limited by the maximum discount.</p>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="sb-card overflow-hidden">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="sb-thead"><tr><th>Code</th><th>Discount</th><th>Min subtotal</th><th>Valid</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                    @foreach (var v in Model.Vouchers)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@v.Code</td>
+                            <td class="small">@(v.Type == VoucherType.Percent ? v.Value.ToString("0.#") + "%" + (v.MaxDiscount is decimal mx ? " (max " + Fmt.Vnd(mx) + ")" : "") : Fmt.Vnd(v.Value))</td>
+                            <td class="small">@Fmt.Vnd(v.MinSubtotal)</td>
+                            <td class="small">@v.ValidFrom.ToString("dd/MM/yy") &ndash; @v.ValidTo.ToString("dd/MM/yy")</td>
+                            <td>@(v.IsActive ? "Active" : "Inactive")</td>
+                            <td class="text-end text-nowrap">
+                                <a class="btn btn-sm sb-btn-outline" asp-action="Index" asp-route-editId="@v.Id">Edit</a>
+                                <form asp-action="SetActive" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@v.Id" /><input type="hidden" name="active" value="@((!v.IsActive).ToString().ToLower())" />
+                                    <button class="btn btn-sm @(v.IsActive ? "sb-btn-danger" : "sb-btn-outline")">@(v.IsActive ? "Deactivate" : "Activate")</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="sb-card p-4">
+            <h2 class="h4 mb-3">@(Model.Form.Id is null ? "Create voucher" : "Edit voucher")</h2>
+            <form asp-action="Save" method="post">
+                <input type="hidden" name="Id" value="@Model.Form.Id" />
+                <label class="form-label small fw-semibold">Code</label>
+                <input class="form-control mb-3" name="Code" value="@Model.Form.Code" />
+                <label class="form-label small fw-semibold">Type</label>
+                <select class="form-select mb-3" name="Type">
+                    <option value="Percent" selected="@(Model.Form.Type == VoucherType.Percent)">Percent</option>
+                    <option value="Fixed" selected="@(Model.Form.Type == VoucherType.Fixed)">Fixed amount (VND)</option>
+                </select>
+                <div class="row g-3 mb-3">
+                    <div class="col-6"><label class="form-label small fw-semibold">Value</label><input class="form-control" name="Value" value="@Model.Form.Value" inputmode="decimal" /></div>
+                    <div class="col-6"><label class="form-label small fw-semibold">Max discount (VND)</label><input class="form-control" name="MaxDiscount" value="@Model.Form.MaxDiscount" inputmode="numeric" /></div>
+                </div>
+                <label class="form-label small fw-semibold">Minimum subtotal (VND)</label>
+                <input class="form-control mb-3" name="MinSubtotal" value="@Model.Form.MinSubtotal" inputmode="numeric" />
+                <div class="row g-3 mb-3">
+                    <div class="col-6"><label class="form-label small fw-semibold">Valid from</label><input class="form-control" type="date" name="ValidFrom" value="@Model.Form.ValidFrom.ToString("yyyy-MM-dd")" /></div>
+                    <div class="col-6"><label class="form-label small fw-semibold">Valid to</label><input class="form-control" type="date" name="ValidTo" value="@Model.Form.ValidTo.ToString("yyyy-MM-dd")" /></div>
+                </div>
+                <button class="btn sb-btn w-100">Save voucher</button>
+                @if (Model.Form.Id is not null) { <a class="btn sb-btn-outline w-100 mt-2" asp-action="Index">New voucher instead</a> }
+            </form>
+        </div>
+    </div>
+</div>

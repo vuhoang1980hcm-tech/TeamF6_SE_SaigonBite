@@ -1,0 +1,95 @@
+@model Order
+@{
+    ViewData["Title"] = "Order " + Model.Number;
+    var steps = new[] { OrderStatus.Placed, OrderStatus.Confirmed, OrderStatus.Preparing, OrderStatus.Ready, OrderStatus.OutForDelivery, OrderStatus.Delivered };
+    var ended = Model.Status == OrderStatus.Cancelled || Model.Status == OrderStatus.Failed;
+    var cur = ended
+        ? Model.History.Select(h => Array.IndexOf(steps, h.ToStatus)).DefaultIfEmpty(0).Max()
+        : Array.IndexOf(steps, Model.Status);
+}
+<div class="sb-eyebrow">YOUR ORDER, EVERY STEP</div>
+<h1 class="sb-h1">A little closer to your door.</h1>
+<p class="text-muted">Order #@Model.Number &middot; @Model.PlacedAt.ToString("dd/MM/yyyy HH:mm") &middot; @Model.Hub?.Name</p>
+
+<div class="sb-status d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <div class="small sb-green fw-semibold">CURRENT STATUS</div>
+        <div class="fs-3 fw-bold sb-green">@Ui.StatusText(Model.Status)</div>
+    </div>
+    @if (Model.Status == OrderStatus.Cancelled) { <span class="sb-badge sb-badge-full">Cancelled</span> }
+    @if (Model.Status == OrderStatus.Failed) { <span class="sb-badge sb-badge-full">Delivery failed</span> }
+</div>
+
+<div class="sb-card p-4 mb-3">
+    <div class="sb-steps">
+        @for (var i = 0; i < steps.Length; i++)
+        {
+            var cls = i < cur ? "done" : i == cur ? (ended ? "done" : "current") : "";
+            <div class="sb-step @cls">
+                <div class="dot">@(i + 1)</div>
+                <div>@Ui.StatusText(steps[i])</div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="sb-card p-4 h-100">
+            <h2 class="h5 mb-3">Status history</h2>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="sb-thead"><tr><th>Time</th><th>Status</th><th>Details</th></tr></thead>
+                    <tbody>
+                    @foreach (var h in Model.History.OrderBy(x => x.At).ThenBy(x => x.Id))
+                    {
+                        <tr>
+                            <td>@h.At.ToString("HH:mm")</td>
+                            <td class="fw-semibold">@Ui.StatusText(h.ToStatus)</td>
+                            <td class="small text-muted">@(h.FromStatus is null ? "Order received by hub" : string.IsNullOrWhiteSpace(h.Reason) ? "by " + h.ActorRole : h.Reason)</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="sb-card p-4 h-100">
+            <h2 class="h5">Delivery details</h2>
+            <div class="fw-semibold">@Model.DeliveryAddress</div>
+            <div class="small text-muted">Ho Chi Minh City &middot; @Model.DistanceKm.ToString("0.#") km</div>
+            <div class="sb-green fw-semibold mt-2">@Model.Hub?.Name</div>
+            <hr />
+            @foreach (var l in Model.Lines)
+            {
+                <div class="d-flex justify-content-between small mb-1"><span>@l.Quantity &times; @l.MenuItem?.Name</span><span>@Fmt.Vnd(l.LineSubtotal)</span></div>
+            }
+            <hr />
+            <div class="d-flex justify-content-between small"><span>Subtotal S</span><span>@Fmt.Vnd(Model.Subtotal)</span></div>
+            <div class="d-flex justify-content-between small"><span>Quiet Kitchen Q</span><span>@Fmt.Vnd(Model.QuietDiscount)</span></div>
+            <div class="d-flex justify-content-between small"><span>Voucher V</span><span>@Fmt.Vnd(Model.VoucherDiscount)</span></div>
+            <div class="d-flex justify-content-between small"><span>Delivery D</span><span>@Fmt.Vnd(Model.DeliveryFee)</span></div>
+            <div class="d-flex justify-content-between small"><span>Rush R</span><span>@Fmt.Vnd(Model.RushSurcharge)</span></div>
+            <div class="d-flex justify-content-between small"><span>Heavy rain R2</span><span>@Fmt.Vnd(Model.RainSurcharge)</span></div>
+            <div class="d-flex justify-content-between mt-2"><span>Payment</span><strong>@Ui.Method(Model.PaymentMethodCode) (@Model.Payment?.Status)</strong></div>
+            <div class="d-flex justify-content-between align-items-center"><span>Total</span><span class="sb-total">@Fmt.Vnd(Model.Total)</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex align-items-center gap-3 mt-3 flex-wrap">
+    @if (Model.Status == OrderStatus.Placed || Model.Status == OrderStatus.Confirmed)
+    {
+        <form asp-action="Cancel" method="post" class="m-0">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button class="btn sb-btn-danger">Cancel order</button>
+        </form>
+        <span class="small text-muted">You can cancel before preparation starts. Online payments are refunded in full.</span>
+    }
+    @if (Model.Status == OrderStatus.Placed)
+    {
+        <a class="btn sb-btn-outline" asp-action="Edit" asp-route-id="@Model.Id">Edit items</a>
+    }
+    <a class="btn sb-btn-outline ms-auto" asp-action="MyOrders">My orders</a>
+</div>

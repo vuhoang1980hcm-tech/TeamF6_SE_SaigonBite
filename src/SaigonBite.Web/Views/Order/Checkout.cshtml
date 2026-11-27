@@ -1,0 +1,91 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+    var p = Model.Preview;
+}
+<a asp-controller="Home" asp-action="Index" asp-route-hubId="@Model.HubId" class="small sb-green text-decoration-none">&larr; Back to menu</a>
+<h1 class="sb-h1 mt-2">Checkout</h1>
+<p class="text-muted">One last step to something delicious.</p>
+
+@if (Model.Error is string checkoutError)
+{
+    <div class="alert alert-danger">@checkoutError</div>
+}
+
+@if (p is null)
+{
+    <p>Please go back to the menu and change your cart.</p>
+}
+else
+{
+    <form asp-controller="Order" asp-action="Place" method="post">
+        <input type="hidden" name="HubId" value="@Model.HubId" />
+        @foreach (var l in p.Lines)
+        {
+            <input type="hidden" name="Qty[@l.MenuItemId]" value="@l.Quantity" />
+        }
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="sb-card p-4 mb-3">
+                    <h2 class="h5">01 &nbsp;Delivery details</h2>
+                    <label class="form-label small fw-semibold">Delivery address</label>
+                    <input class="form-control mb-3" name="Address" value="@Model.Address" placeholder="12 Nguyen Hue, District 1" />
+                    <label class="form-label small fw-semibold">Distance from @p.HubName (km, simulated)</label>
+                    <input class="form-control" name="DistanceKm" type="number" step="0.1" min="0" value="@Model.DistanceKm" />
+                    <div class="small text-muted mt-1">No map service is used (A-04). Orders above 8.0 km are refused.</div>
+                </div>
+
+                <div class="sb-card p-4 mb-3">
+                    <h2 class="h5">02 &nbsp;Voucher code</h2>
+                    <div class="d-flex gap-2">
+                        <input class="form-control" name="VoucherCode" value="@Model.VoucherCode" placeholder="SAIGON10" />
+                        <button class="btn sb-btn" type="submit" formaction="@Url.Action("Checkout", "Order")">Apply</button>
+                    </div>
+                    @if (p.VoucherMessage is string voucherMessage)
+                    {
+                        <div class="small sb-red mt-2">@voucherMessage</div>
+                    }
+                </div>
+
+                <div class="sb-card p-4">
+                    <h2 class="h5">03 &nbsp;Payment method</h2>
+                    @foreach (var o in p.PaymentOptions)
+                    {
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="PaymentMethod" id="pm-@o.Code" value="@o.Code" @(Model.PaymentMethod == o.Code ? "checked" : "") />
+                            <label class="form-check-label" for="pm-@o.Code">@o.Name</label>
+                        </div>
+                    }
+                    <div class="small text-muted">Only the methods of your customer group are offered. Cash on Delivery is limited to 1,000,000 VND.</div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="sb-card p-4">
+                    <h2 class="h4">Order summary</h2>
+                    <div class="sb-green small fw-semibold mb-3">@p.HubName</div>
+                    @foreach (var l in p.Lines)
+                    {
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>@l.Quantity &times; @l.Name</span><span>@Fmt.Vnd(l.LineSubtotal)</span>
+                        </div>
+                    }
+                    <hr />
+                    <div class="d-flex justify-content-between mb-1"><span>Subtotal S</span><strong>@Fmt.Vnd(p.Price.S)</strong></div>
+                    <div class="d-flex justify-content-between mb-1 sb-green"><span>Quiet Kitchen discount Q</span><strong>@Fmt.Vnd(p.Price.Q)</strong></div>
+                    <div class="d-flex justify-content-between mb-1 sb-green"><span>Voucher V</span><strong>@Fmt.Vnd(p.Price.V)</strong></div>
+                    <div class="d-flex justify-content-between mb-1"><span>Delivery fee D @(p.Price.DeliveryWaived ? "(waived)" : "")</span><strong>@Fmt.Vnd(p.Price.D)</strong></div>
+                    <div class="d-flex justify-content-between mb-1"><span>Rush-hour surcharge R</span><strong>@Fmt.Vnd(p.Price.R)</strong></div>
+                    <div class="d-flex justify-content-between mb-1"><span>Heavy-rain surcharge R2</span><strong>@Fmt.Vnd(p.Price.R2)</strong></div>
+                    <hr />
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-semibold fs-5">Total</span><span class="sb-total">@Fmt.Vnd(p.Price.Total)</span>
+                    </div>
+                    <div class="small text-muted mb-3">Rounded to nearest 1,000 VND</div>
+                    <button class="btn sb-btn w-100" type="submit">Confirm Order</button>
+                    <div class="small text-muted mt-2">Secure payment (simulated) &middot; No hidden fees</div>
+                </div>
+            </div>
+        </div>
+    </form>
+}

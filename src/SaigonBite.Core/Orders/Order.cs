@@ -54,6 +54,7 @@ public class Order
     public List<OrderStatusHistory> History { get; set; } = new();
 
     public bool IsCashOnDelivery => PaymentMethodCode == PaymentCodes.CashOnDelivery;
+    public string Number => $"SB{1000 + Id}";
 
     public static Order CreatePlaced(int customerId, int hubId, string methodCode, decimal total, DateTime placedAt)
     {

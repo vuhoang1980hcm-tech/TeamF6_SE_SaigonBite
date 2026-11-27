@@ -1,0 +1,28 @@
+@model EditOrderViewModel
+@{ ViewData["Title"] = "Edit order " + Model.Order.Number; }
+<a asp-action="Track" asp-route-id="@Model.Order.Id" class="small sb-green text-decoration-none">&larr; Back to order</a>
+<h1 class="sb-h1 mt-2">Edit order #@Model.Order.Number</h1>
+<p class="text-muted">You can change the items while the order is Placed. The price is recalculated with the time, hub load and rain flag stored when you ordered.</p>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" name="id" value="@Model.Order.Id" />
+    @foreach (var m in Model.Menu)
+    {
+        <div class="sb-card p-3 mb-3 d-flex justify-content-between align-items-center gap-3">
+            <div>
+                <div class="small sb-green fw-semibold">@m.Brand</div>
+                <div class="fs-5 fw-semibold">@m.Name</div>
+                <div class="fw-semibold">@Fmt.Vnd(m.Price)</div>
+            </div>
+            <input class="form-control sb-qty" type="number" name="qty[@m.Id]" value="@Model.Qty.GetValueOrDefault(m.Id)" min="0" max="20" aria-label="Quantity of @m.Name" />
+        </div>
+    }
+    @if (Model.Order.VoucherId is not null)
+    {
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" name="removeVoucher" value="true" id="rv" />
+            <label class="form-check-label" for="rv">Remove my voucher (needed if the new subtotal is below its minimum)</label>
+        </div>
+    }
+    <button class="btn sb-btn px-4">Save changes</button>
+</form>
