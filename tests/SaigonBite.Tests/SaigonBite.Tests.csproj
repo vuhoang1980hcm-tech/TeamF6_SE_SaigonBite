@@ -11,8 +11,10 @@
     <PackageReference Include="xunit" Version="2.9.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
     <PackageReference Include="coverlet.collector" Version="6.0.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\SaigonBite.Core\SaigonBite.Core.csproj" />
+    <ProjectReference Include="..\..\src\SaigonBite.Data\SaigonBite.Data.csproj" />
   </ItemGroup>
 </Project>
