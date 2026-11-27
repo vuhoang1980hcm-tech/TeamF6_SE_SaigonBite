@@ -15,3 +15,12 @@ dotnet test --collect:"XPlat Code Coverage"
 - `src/SaigonBite.Core`  business layer: PricingService + PricingRules (BR1-BR14), payment Strategy classes, OrderStateMachine (BR15/16), HubRules
 - `tests/SaigonBite.Tests`  xUnit tests; method names start with the Test ID from the Team Workbook (T-xx, S-xx)
 - (next) `src/SaigonBite.Data` EF Core Code First, `src/SaigonBite.Web` MVC + Bootstrap + EN/VI
+
+## Run the web app
+```
+dotnet tool install --global dotnet-ef
+dotnet ef migrations add InitialCreate --project src/SaigonBite.Data --startup-project src/SaigonBite.Web
+dotnet run --project src/SaigonBite.Web
+```
+Then open http://localhost:5080 . The database `SaigonBite` is created on SQL Server LocalDB and filled with demo data at start-up.
+Demo logins (password `Password1!`): `admin`, `kitchen1`, `shipper1`, customer `0901234567`, tourist `P1234567`.

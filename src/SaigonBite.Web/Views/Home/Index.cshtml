@@ -1,0 +1,59 @@
+@model HomeViewModel
+@{ ViewData["Title"] = "Order"; }
+
+<div class="sb-eyebrow">FRESH FROM YOUR NEIGHBOURHOOD</div>
+<h1 class="sb-h1">Good food. Less waiting.</h1>
+<p class="text-muted">Choose a kitchen in Ho Chi Minh City, then build your meal.</p>
+
+<h2 class="h5 mt-4 mb-3">01 &nbsp;Choose your hub</h2>
+<div class="row g-3">
+    @foreach (var h in Model.Hubs)
+    {
+        var state = h.IsFull ? "full" : h.IsQuiet ? "quiet" : "normal";
+        var label = h.IsFull ? "Full" : h.IsQuiet ? "Quiet Kitchen" : "Normal";
+        var note = h.IsFull ? "90%+ \u2022 unavailable" : h.IsQuiet ? "Save 10% \u2022 below 30%" : "Available to order";
+        <div class="col-md-4">
+            @if (h.IsFull)
+            {
+                <div class="sb-hub sb-hub-full">
+                    <div class="fw-semibold fs-5">@h.Name</div>
+                    <span class="sb-badge sb-badge-full">@label</span>
+                    <div class="mt-2 fw-semibold sb-red">@Fmt.Pct(h.LoadPercent) load</div>
+                    <div class="small text-muted">@note</div>
+                </div>
+            }
+            else
+            {
+                <a asp-action="Index" asp-route-hubId="@h.Id" class="sb-hub sb-hub-@state @(Model.SelectedHubId == h.Id ? "selected" : "")">
+                    <div class="fw-semibold fs-5">@h.Name</div>
+                    <span class="sb-badge sb-badge-@state">@label</span>
+                    <div class="mt-2 fw-semibold @(h.IsQuiet ? "sb-green" : "")">@Fmt.Pct(h.LoadPercent) load</div>
+                    <div class="small text-muted">@note</div>
+                </a>
+            }
+        </div>
+    }
+</div>
+
+@if (Model.SelectedHubId is not null)
+{
+    <h2 class="h5 mt-5 mb-1">02 &nbsp;Today&rsquo;s menu</h2>
+    <p class="small text-muted">@Model.Menu.Count items &middot; prices in VND</p>
+    @foreach (var m in Model.Menu)
+    {
+        <div class="sb-card p-3 mb-3 d-flex justify-content-between align-items-center">
+            <div>
+                <div class="small sb-green fw-semibold">@m.Brand</div>
+                <div class="fs-5 fw-semibold">@m.Name</div>
+                <div class="small text-muted">@m.Description</div>
+                <div class="fw-semibold mt-1">@Fmt.Vnd(m.Price)</div>
+            </div>
+            <div class="small text-muted">Qty 1&ndash;20</div>
+        </div>
+    }
+    <p class="small text-muted">Cart and checkout are the next feature to be built.</p>
+}
+else
+{
+    <p class="small text-muted mt-4">Pick a hub above to see its menu.</p>
+}

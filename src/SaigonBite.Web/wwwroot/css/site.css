@@ -1,0 +1,46 @@
+/* Colours are approximated from the Figma frames; swap in exact hex values if they differ. */
+:root {
+  --sb-green: #147d57;
+  --sb-green-dark: #0f6446;
+  --sb-tint: #e9f4ec;
+  --sb-bg: #f4f6f5;
+  --sb-ink: #17302a;
+  --sb-muted: #5d6b66;
+  --sb-red: #b83a3a;
+  --sb-red-tint: #fbe9e8;
+  --sb-line: #dfe5e2;
+  --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+body { background: var(--sb-bg); color: var(--sb-ink); font-family: var(--bs-body-font-family); }
+.sb-nav { background: #fff; border-bottom: 1px solid var(--sb-line); }
+.sb-brand { color: var(--sb-green) !important; font-weight: 700; font-size: 1.5rem; }
+.sb-nav .nav-link { color: var(--sb-muted); font-weight: 500; }
+.sb-eyebrow { color: var(--sb-green); font-size: .72rem; font-weight: 600; letter-spacing: .04em; }
+.sb-h1 { font-weight: 700; font-size: 2.1rem; margin: .2rem 0 .4rem; }
+.sb-green { color: var(--sb-green); }
+.sb-red { color: var(--sb-red); }
+.sb-tint { background: var(--sb-tint); }
+.text-muted { color: var(--sb-muted) !important; }
+
+.sb-card { background: #fff; border: 1px solid var(--sb-line); border-radius: 12px; }
+.sb-thead th { background: #eef2ef; color: var(--sb-muted); font-size: .8rem; font-weight: 600; }
+
+.sb-btn { background: var(--sb-green); color: #fff; border: 1px solid var(--sb-green); border-radius: 8px; font-weight: 600; }
+.sb-btn:hover { background: var(--sb-green-dark); color: #fff; }
+.sb-btn-outline { background: #fff; color: var(--sb-green); border: 1px solid var(--sb-line); border-radius: 8px; font-weight: 600; }
+.sb-btn-outline:hover { background: var(--sb-tint); color: var(--sb-green); }
+.sb-btn-danger { background: var(--sb-red-tint); color: var(--sb-red); border: 1px solid #f3cfcd; border-radius: 8px; font-weight: 600; }
+.sb-btn-danger:hover { background: #f6d8d6; color: var(--sb-red); }
+
+.form-control { background: #fafbfa; border-color: var(--sb-line); border-radius: 8px; }
+.form-control:focus { border-color: var(--sb-green); box-shadow: 0 0 0 .2rem rgba(20,125,87,.15); }
+.form-check-input:checked { background-color: var(--sb-green); border-color: var(--sb-green); }
+
+.sb-hub { display: block; background: #fff; border: 1px solid var(--sb-line); border-radius: 12px; padding: 1rem; color: inherit; text-decoration: none; height: 100%; }
+a.sb-hub:hover, .sb-hub.selected { border-color: var(--sb-green); }
+.sb-hub-quiet { background: #f0f7f2; }
+.sb-hub-full { opacity: .65; cursor: not-allowed; }
+.sb-badge { display: inline-block; font-size: .75rem; font-weight: 600; border-radius: 8px; padding: .15rem .6rem; margin-top: .4rem; }
+.sb-badge-quiet { background: #dcefe2; color: var(--sb-green); }
+.sb-badge-normal { background: #eceeed; color: var(--sb-muted); }
+.sb-badge-full { background: var(--sb-red-tint); color: var(--sb-red); }

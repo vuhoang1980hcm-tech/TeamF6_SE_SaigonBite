@@ -1,6 +1,8 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/SaigonBite.Core/SaigonBite.Core.csproj" />
+    <Project Path="src/SaigonBite.Data/SaigonBite.Data.csproj" />
+    <Project Path="src/SaigonBite.Web/SaigonBite.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/SaigonBite.Tests/SaigonBite.Tests.csproj" />
