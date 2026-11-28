@@ -1,26 +1,26 @@
 @model KitchenQueueModel
-@{ ViewData["Title"] = "Kitchen queue"; }
+@{ ViewData["Title"] = Localizer["Kitchen queue"].Value; }
 <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
     <div>
-        <div class="sb-eyebrow">KITCHEN OPERATIONS</div>
-        <h1 class="sb-h1">Kitchen queue</h1>
-        <p class="text-muted mb-0">@Model.Hub.Name &middot; @Model.Load.ActiveOrders of @Model.Load.Capacity slots in use</p>
+        <div class="sb-eyebrow">@Localizer["KITCHEN OPERATIONS"]</div>
+        <h1 class="sb-h1">@Localizer["Kitchen queue"]</h1>
+        <p class="text-muted mb-0">@Model.Hub.Name &middot; @Localizer["{0} of {1} slots in use", Model.Load.ActiveOrders, Model.Load.Capacity]</p>
     </div>
     <span class="sb-badge @(Model.Load.IsFull ? "sb-badge-full" : Model.Load.IsQuiet ? "sb-badge-quiet" : "sb-badge-normal")">
-        @Fmt.Pct(Model.Load.Percent) load &middot; @(Model.Load.IsFull ? "Full" : Model.Load.IsQuiet ? "Quiet Kitchen" : "Normal")
+        @Localizer["{0} load", Fmt.Pct(Model.Load.Percent)] &middot; @(Model.Load.IsFull ? Localizer["Full"].Value : Model.Load.IsQuiet ? Localizer["Quiet Kitchen"].Value : Localizer["Normal"].Value)
     </span>
 </div>
 
 @if (Model.Orders.Count == 0)
 {
-    <div class="sb-card p-4 text-muted">No open orders right now.</div>
+    <div class="sb-card p-4 text-muted">@Localizer["No open orders right now."]</div>
 }
 else
 {
     <div class="sb-card overflow-hidden">
         <div class="table-responsive">
             <table class="table align-middle mb-0">
-                <thead class="sb-thead"><tr><th>Order / customer</th><th>Items</th><th>Status</th><th>Actions</th></tr></thead>
+                <thead class="sb-thead"><tr><th>@Localizer["Order / customer"]</th><th>@Localizer["Items"]</th><th>@Localizer["Status"]</th><th>@Localizer["Actions"]</th></tr></thead>
                 <tbody>
                 @foreach (var o in Model.Orders)
                 {
@@ -30,19 +30,19 @@ else
                             <div class="small text-muted">@o.Customer?.FullName &middot; @o.PlacedAt.ToString("HH:mm")</div>
                         </td>
                         <td class="small">@(string.Join(" + ", o.Lines.Select(l => $"{l.Quantity} x {l.MenuItem?.Name}")))</td>
-                        <td><span class="sb-badge @Ui.StatusClass(o.Status)">@Ui.StatusText(o.Status)</span></td>
+                        <td><span class="sb-badge @Ui.StatusClass(o.Status)">@Localizer[Ui.StatusText(o.Status)]</span></td>
                         <td>
                             @if (o.Status == OrderStatus.Placed)
                             {
                                 <div class="d-flex gap-2 flex-wrap">
                                     <form asp-action="Confirm" method="post" class="m-0">
                                         <input type="hidden" name="id" value="@o.Id" />
-                                        <button class="btn btn-sm sb-btn">Confirm</button>
+                                        <button class="btn btn-sm sb-btn">@Localizer["Confirm"]</button>
                                     </form>
                                     <form asp-action="Reject" method="post" class="m-0 d-flex gap-1">
                                         <input type="hidden" name="id" value="@o.Id" />
-                                        <input class="form-control form-control-sm" name="reason" placeholder="Reason (required)" required />
-                                        <button class="btn btn-sm sb-btn-danger">Reject</button>
+                                        <input class="form-control form-control-sm" name="reason" placeholder="@Localizer["Reason (required)"]" required />
+                                        <button class="btn btn-sm sb-btn-danger">@Localizer["Reject"]</button>
                                     </form>
                                 </div>
                             }
@@ -50,19 +50,19 @@ else
                             {
                                 <form asp-action="Prepare" method="post" class="m-0">
                                     <input type="hidden" name="id" value="@o.Id" />
-                                    <button class="btn btn-sm sb-btn">Prepare</button>
+                                    <button class="btn btn-sm sb-btn">@Localizer["Prepare"]</button>
                                 </form>
                             }
                             else if (o.Status == OrderStatus.Preparing)
                             {
                                 <form asp-action="Ready" method="post" class="m-0">
                                     <input type="hidden" name="id" value="@o.Id" />
-                                    <button class="btn btn-sm sb-btn">Mark Ready</button>
+                                    <button class="btn btn-sm sb-btn">@Localizer["Mark Ready"]</button>
                                 </form>
                             }
                             else
                             {
-                                <span class="small text-muted">@(o.AssignedShipperId is null ? "Waiting for an Admin to assign a shipper" : "Shipper assigned, waiting for pickup")</span>
+                                <span class="small text-muted">@(o.AssignedShipperId is null ? Localizer["Waiting for an Admin to assign a shipper"] : Localizer["Shipper assigned, waiting for pickup"])</span>
                             }
                         </td>
                     </tr>
@@ -72,4 +72,4 @@ else
         </div>
     </div>
 }
-<p class="small text-muted mt-3">Confirm &rarr; Prepare &rarr; Mark Ready &rarr; Shipper pickup. Reject is only possible while an order is Placed.</p>
+<p class="small text-muted mt-3">@Localizer["Confirm"] &rarr; @Localizer["Prepare"] &rarr; @Localizer["Mark Ready"] &rarr; @Localizer["Shipper pickup. Reject is only possible while an order is Placed."]</p>

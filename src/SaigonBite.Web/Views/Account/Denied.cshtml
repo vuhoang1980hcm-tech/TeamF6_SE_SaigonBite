@@ -1,4 +1,4 @@
-@{ ViewData["Title"] = "Access denied"; }
-<h1 class="h3">Access denied (403)</h1>
-<p>Your role is not allowed to use this page.</p>
-<a asp-controller="Home" asp-action="Index">Back to ordering</a>
+@{ ViewData["Title"] = Localizer["Access denied"].Value; }
+<h1 class="h3">@Localizer["Access denied (403)"]</h1>
+<p>@Localizer["Your role is not allowed to use this page."]</p>
+<a asp-controller="Home" asp-action="Index">@Localizer["Back to ordering"]</a>

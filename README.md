@@ -29,4 +29,7 @@ Demo logins (password `Password1!`): `admin`, `kitchen1`, `shipper1`, customer `
 Customers: register (local / tourist), browse hubs and menus, checkout with price breakdown, pay, track, edit while Placed, cancel.
 Kitchen Staff: confirm / prepare / ready / reject. Shippers: pick up / delivered (COD cash) / failed.
 Admin: hubs and heavy-rain flag, orders (cancel Confirmed, assign shipper), users, menu and brands, vouchers.
-Not built yet: reports R1 / R2, English-Vietnamese toggle.
+Reports (Admin): R1 Revenue (`/Reports/Revenue`) and R2 Hub Utilization (`/Reports/Utilization`), both with a date range.
+English / Vietnamese toggle (NFR3): EN and VI buttons in the header. Texts live in `src/SaigonBite.Web/Resources/SharedResource.resx` (English)
+and `SharedResource.vi.resx` (Vietnamese); the English text is the key. Business messages are translated by `MessageTranslator`.
+Numbers always use en-US so "4.2" km parses; only the UI culture switches to vi.

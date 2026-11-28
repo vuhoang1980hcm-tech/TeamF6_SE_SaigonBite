@@ -1,27 +1,27 @@
 @model HomeViewModel
 @{
-    ViewData["Title"] = "Order";
+    ViewData["Title"] = Localizer["Order"].Value;
     var canOrder = User.IsInRole("Customer");
 }
 
-<div class="sb-eyebrow">FRESH FROM YOUR NEIGHBOURHOOD</div>
-<h1 class="sb-h1">Good food. Less waiting.</h1>
-<p class="text-muted">Choose a kitchen in Ho Chi Minh City, then build your meal.</p>
+<div class="sb-eyebrow">@Localizer["FRESH FROM YOUR NEIGHBOURHOOD"]</div>
+<h1 class="sb-h1">@Localizer["Good food. Less waiting."]</h1>
+<p class="text-muted">@Localizer["Choose a kitchen in Ho Chi Minh City, then build your meal."]</p>
 
-<h2 class="h5 mt-4 mb-3">01 &nbsp;Choose your hub</h2>
+<h2 class="h5 mt-4 mb-3">01 &nbsp;@Localizer["Choose your hub"]</h2>
 <div class="row g-3">
     @foreach (var h in Model.Hubs)
     {
         var state = h.IsFull ? "full" : h.IsQuiet ? "quiet" : "normal";
-        var label = h.IsFull ? "Full" : h.IsQuiet ? "Quiet Kitchen" : "Normal";
-        var note = h.IsFull ? "90%+ \u2022 unavailable" : h.IsQuiet ? "Save 10% \u2022 below 30%" : "Available to order";
+        var label = h.IsFull ? Localizer["Full"].Value : h.IsQuiet ? Localizer["Quiet Kitchen"].Value : Localizer["Normal"].Value;
+        var note = h.IsFull ? Localizer["90%+ • unavailable"].Value : h.IsQuiet ? Localizer["Save 10% • below 30%"].Value : Localizer["Available to order"].Value;
         <div class="col-md-4">
             @if (h.IsFull)
             {
                 <div class="sb-hub sb-hub-full">
                     <div class="fw-semibold fs-5">@h.Name</div>
                     <span class="sb-badge sb-badge-full">@label</span>
-                    <div class="mt-2 fw-semibold sb-red">@Fmt.Pct(h.LoadPercent) load</div>
+                    <div class="mt-2 fw-semibold sb-red">@Localizer["{0} load", Fmt.Pct(h.LoadPercent)]</div>
                     <div class="small text-muted">@note</div>
                 </div>
             }
@@ -30,7 +30,7 @@
                 <a asp-action="Index" asp-route-hubId="@h.Id" class="sb-hub sb-hub-@state @(Model.SelectedHubId == h.Id ? "selected" : "")">
                     <div class="fw-semibold fs-5">@h.Name</div>
                     <span class="sb-badge sb-badge-@state">@label</span>
-                    <div class="mt-2 fw-semibold @(h.IsQuiet ? "sb-green" : "")">@Fmt.Pct(h.LoadPercent) load</div>
+                    <div class="mt-2 fw-semibold @(h.IsQuiet ? "sb-green" : "")">@Localizer["{0} load", Fmt.Pct(h.LoadPercent)]</div>
                     <div class="small text-muted">@note</div>
                 </a>
             }
@@ -42,8 +42,8 @@
 {
     <form asp-controller="Order" asp-action="Checkout" method="post">
         <input type="hidden" name="HubId" value="@Model.SelectedHubId" />
-        <h2 class="h5 mt-5 mb-1">02 &nbsp;Today&rsquo;s menu</h2>
-        <p class="small text-muted">@Model.Menu.Count items &middot; prices in VND &middot; quantity 1&ndash;20 per item</p>
+        <h2 class="h5 mt-5 mb-1">02 &nbsp;@Localizer["Today’s menu"]</h2>
+        <p class="small text-muted">@Localizer["{0} items · prices in VND · quantity 1–20 per item", Model.Menu.Count]</p>
         @foreach (var m in Model.Menu)
         {
             <div class="sb-card p-3 mb-3 d-flex justify-content-between align-items-center gap-3">
@@ -55,27 +55,27 @@
                 </div>
                 @if (canOrder)
                 {
-                    <input class="form-control sb-qty" type="number" name="Qty[@m.Id]" value="0" min="0" max="20" aria-label="Quantity of @m.Name" />
+                    <input class="form-control sb-qty" type="number" name="Qty[@m.Id]" value="0" min="0" max="20" aria-label="@Localizer["Quantity of {0}", m.Name]" />
                 }
             </div>
         }
         @if (canOrder)
         {
-            <button class="btn sb-btn px-4">Continue to checkout</button>
-            <span class="small text-muted ms-2">Delivery fee and discounts are calculated at checkout.</span>
+            <button class="btn sb-btn px-4">@Localizer["Continue to checkout"]</button>
+            <span class="small text-muted ms-2">@Localizer["Delivery fee and discounts are calculated at checkout."]</span>
         }
         else if (User.Identity?.IsAuthenticated != true)
         {
-            <a class="btn sb-btn px-4" asp-controller="Account" asp-action="Login">Log in to order</a>
-            <span class="small text-muted ms-2">No account? <a asp-controller="Account" asp-action="Register">Register</a></span>
+            <a class="btn sb-btn px-4" asp-controller="Account" asp-action="Login">@Localizer["Log in to order"]</a>
+            <span class="small text-muted ms-2">@Localizer["No account?"] <a asp-controller="Account" asp-action="Register">@Localizer["Register"]</a></span>
         }
         else
         {
-            <p class="small text-muted">Only customers can place orders.</p>
+            <p class="small text-muted">@Localizer["Only customers can place orders."]</p>
         }
     </form>
 }
 else
 {
-    <p class="small text-muted mt-4">Pick a hub above to see its menu.</p>
+    <p class="small text-muted mt-4">@Localizer["Pick a hub above to see its menu."]</p>
 }

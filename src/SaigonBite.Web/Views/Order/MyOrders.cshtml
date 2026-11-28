@@ -1,16 +1,16 @@
 @model IReadOnlyList<Order>
-@{ ViewData["Title"] = "My orders"; }
-<h1 class="sb-h1">My orders</h1>
+@{ ViewData["Title"] = Localizer["My orders"].Value; }
+<h1 class="sb-h1">@Localizer["My orders"]</h1>
 @if (Model.Count == 0)
 {
-    <p class="text-muted">You have not placed an order yet. <a asp-controller="Home" asp-action="Index">Choose a hub</a>.</p>
+    <p class="text-muted">@Localizer["You have not placed an order yet."] <a asp-controller="Home" asp-action="Index">@Localizer["Choose a hub"]</a>.</p>
 }
 else
 {
     <div class="sb-card overflow-hidden">
         <div class="table-responsive">
             <table class="table align-middle mb-0">
-                <thead class="sb-thead"><tr><th>Order</th><th>Hub</th><th>Placed</th><th>Status</th><th class="text-end">Total</th><th></th></tr></thead>
+                <thead class="sb-thead"><tr><th>@Localizer["Order"]</th><th>@Localizer["Hub"]</th><th>@Localizer["Placed"]</th><th>@Localizer["Status"]</th><th class="text-end">@Localizer["Total"]</th><th></th></tr></thead>
                 <tbody>
                 @foreach (var o in Model)
                 {
@@ -18,9 +18,9 @@ else
                         <td class="fw-semibold">#@o.Number</td>
                         <td>@o.Hub?.Name</td>
                         <td>@o.PlacedAt.ToString("dd/MM HH:mm")</td>
-                        <td><span class="sb-badge @Ui.StatusClass(o.Status)">@Ui.StatusText(o.Status)</span></td>
+                        <td><span class="sb-badge @Ui.StatusClass(o.Status)">@Localizer[Ui.StatusText(o.Status)]</span></td>
                         <td class="text-end">@Fmt.Vnd(o.Total)</td>
-                        <td class="text-end"><a class="btn btn-sm sb-btn-outline" asp-action="Track" asp-route-id="@o.Id">Track</a></td>
+                        <td class="text-end"><a class="btn btn-sm sb-btn-outline" asp-action="Track" asp-route-id="@o.Id">@Localizer["Track"]</a></td>
                     </tr>
                 }
                 </tbody>

@@ -1,32 +1,32 @@
 @model ShipperBoardModel
-@{ ViewData["Title"] = "My deliveries"; }
-<div class="sb-eyebrow">LAST-MILE OPERATIONS</div>
-<h1 class="sb-h1">Your next deliveries</h1>
-<p class="text-muted">Shipper: @Model.ShipperName &middot; @Model.HubName &middot; @Model.Active.Count assigned orders</p>
+@{ ViewData["Title"] = Localizer["My deliveries"].Value; }
+<div class="sb-eyebrow">@Localizer["LAST-MILE OPERATIONS"]</div>
+<h1 class="sb-h1">@Localizer["Your next deliveries"]</h1>
+<p class="text-muted">@Localizer["Shipper"]: @Model.ShipperName &middot; @Model.HubName &middot; @Localizer["{0} assigned orders", Model.Active.Count]</p>
 
 @if (Model.Active.Count == 0)
 {
-    <div class="sb-tint rounded-3 p-4 fw-semibold sb-green">Pick up orders when the kitchen marks them Ready.</div>
+    <div class="sb-tint rounded-3 p-4 fw-semibold sb-green">@Localizer["Pick up orders when the kitchen marks them Ready."]</div>
 }
 @foreach (var o in Model.Active)
 {
     <div class="sb-card p-4 mb-3">
         <div class="d-flex justify-content-between">
             <h2 class="h5 mb-1">#@o.Number &middot; @o.Customer?.FullName</h2>
-            <span class="sb-badge @Ui.StatusClass(o.Status)">@Ui.StatusText(o.Status)</span>
+            <span class="sb-badge @Ui.StatusClass(o.Status)">@Localizer[Ui.StatusText(o.Status)]</span>
         </div>
         <div class="fw-semibold">@o.DeliveryAddress</div>
         <div class="small text-muted mb-2">@o.DistanceKm.ToString("0.#") km</div>
         <div class="fw-semibold mb-3">
-            @if (o.IsCashOnDelivery) { <span>Cash on Delivery &middot; Collect @Fmt.Vnd(o.Total)</span> }
-            else { <span>Paid online (@Ui.Method(o.PaymentMethodCode))</span> }
+            @if (o.IsCashOnDelivery) { <span>@Localizer["Cash on Delivery"] &middot; @Localizer["Collect {0}", Fmt.Vnd(o.Total)]</span> }
+            else { <span>@Localizer["Paid online ({0})", Localizer[Ui.Method(o.PaymentMethodCode)]]</span> }
         </div>
 
         @if (o.Status == OrderStatus.Ready)
         {
             <form asp-action="PickUp" method="post" class="m-0">
                 <input type="hidden" name="id" value="@o.Id" />
-                <button class="btn sb-btn">Pick up</button>
+                <button class="btn sb-btn">@Localizer["Pick up"]</button>
             </form>
         }
         else if (o.Status == OrderStatus.OutForDelivery)
@@ -38,15 +38,15 @@
                     {
                         <div class="form-check m-0">
                             <input class="form-check-input" type="checkbox" name="cashCollected" value="true" id="cash-@o.Id" />
-                            <label class="form-check-label" for="cash-@o.Id">Cash collected</label>
+                            <label class="form-check-label" for="cash-@o.Id">@Localizer["Cash collected"]</label>
                         </div>
                     }
-                    <button class="btn sb-btn">Delivered</button>
+                    <button class="btn sb-btn">@Localizer["Delivered"]</button>
                 </form>
                 <form asp-action="Failed" method="post" class="m-0 d-flex gap-1">
                     <input type="hidden" name="id" value="@o.Id" />
-                    <input class="form-control form-control-sm" name="reason" placeholder="Reason, e.g. customer unreachable" required />
-                    <button class="btn btn-sm sb-btn-danger">Failed</button>
+                    <input class="form-control form-control-sm" name="reason" placeholder="@Localizer["Reason, e.g. customer unreachable"]" required />
+                    <button class="btn btn-sm sb-btn-danger">@Localizer["Failed"]</button>
                 </form>
             </div>
         }
@@ -55,16 +55,16 @@
 
 @if (Model.History.Count > 0)
 {
-    <h2 class="h5 mt-4">Delivery history</h2>
+    <h2 class="h5 mt-4">@Localizer["Delivery history"]</h2>
     <div class="sb-card overflow-hidden">
         <table class="table align-middle mb-0">
-            <thead class="sb-thead"><tr><th>Order</th><th>Customer</th><th>Status</th><th class="text-end">Total</th></tr></thead>
+            <thead class="sb-thead"><tr><th>@Localizer["Order"]</th><th>@Localizer["Customer"]</th><th>@Localizer["Status"]</th><th class="text-end">@Localizer["Total"]</th></tr></thead>
             <tbody>
             @foreach (var o in Model.History)
             {
                 <tr>
                     <td class="fw-semibold">#@o.Number</td><td>@o.Customer?.FullName</td>
-                    <td><span class="sb-badge @Ui.StatusClass(o.Status)">@Ui.StatusText(o.Status)</span></td>
+                    <td><span class="sb-badge @Ui.StatusClass(o.Status)">@Localizer[Ui.StatusText(o.Status)]</span></td>
                     <td class="text-end">@Fmt.Vnd(o.Total)</td>
                 </tr>
             }
@@ -72,4 +72,4 @@
         </table>
     </div>
 }
-<p class="small text-muted mt-3">Cash is only recorded after you tick &ldquo;Cash collected&rdquo;.</p>
+<p class="small text-muted mt-3">@Localizer["Cash is only recorded after you tick"] &ldquo;@Localizer["Cash collected"]&rdquo;.</p>

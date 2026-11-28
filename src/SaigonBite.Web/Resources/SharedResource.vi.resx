@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="(it would normally arrive by SMS or email)." xml:space="preserve"><value>(thông thường sẽ được gửi qua SMS hoặc email).</value></data>
+  <data name="(waived)" xml:space="preserve"><value>(miễn phí)</value></data>
+  <data name="+ Create hub" xml:space="preserve"><value>+ Tạo bếp</value></data>
+  <data name="-" xml:space="preserve"><value>-</value></data>
+  <data name="-- none --" xml:space="preserve"><value>-- không có --</value></data>
+  <data name="12 Nguyen Hue, District 1" xml:space="preserve"><value>12 Nguyễn Huệ, Quận 1</value></data>
+  <data name="90%+ • unavailable" xml:space="preserve"><value>90%+ • không khả dụng</value></data>
+  <data name="A hub must operate at least one brand." xml:space="preserve"><value>Mỗi bếp phải kinh doanh ít nhất một thương hiệu.</value></data>
+  <data name="A little closer to your door." xml:space="preserve"><value>Gần cửa nhà bạn hơn một chút.</value></data>
+  <data name="A percent voucher cannot be more than 100%." xml:space="preserve"><value>Mã giảm theo phần trăm không được vượt quá 100%.</value></data>
+  <data name="A reason is mandatory when the kitchen rejects an order." xml:space="preserve"><value>Bắt buộc nhập lý do khi bếp từ chối đơn.</value></data>
+  <data name="A reason is required for a failed delivery." xml:space="preserve"><value>Bắt buộc nhập lý do khi giao hàng thất bại.</value></data>
+  <data name="A shipper can only be (re)assigned while the order is Ready." xml:space="preserve"><value>Chỉ có thể phân công (lại) người giao khi đơn ở trạng thái Sẵn sàng.</value></data>
+  <data name="Access denied" xml:space="preserve"><value>Truy cập bị từ chối</value></data>
+  <data name="Access denied (403)" xml:space="preserve"><value>Truy cập bị từ chối (403)</value></data>
+  <data name="Account created. You can log in now." xml:space="preserve"><value>Đã tạo tài khoản. Bạn có thể đăng nhập ngay.</value></data>
+  <data name="Account created. You can log in with your passport number." xml:space="preserve"><value>Đã tạo tài khoản. Bạn có thể đăng nhập bằng số hộ chiếu.</value></data>
+  <data name="Account deactivated." xml:space="preserve"><value>Đã vô hiệu hóa tài khoản.</value></data>
+  <data name="Account reactivated." xml:space="preserve"><value>Đã kích hoạt lại tài khoản.</value></data>
+  <data name="Account saved." xml:space="preserve"><value>Đã lưu tài khoản.</value></data>
+  <data name="Actions" xml:space="preserve"><value>Thao tác</value></data>
+  <data name="Activate" xml:space="preserve"><value>Kích hoạt</value></data>
+  <data name="Active" xml:space="preserve"><value>Hoạt động</value></data>
+  <data name="Address" xml:space="preserve"><value>Địa chỉ</value></data>
+  <data name="Adds 10,000 VND to checkout while enabled." xml:space="preserve"><value>Cộng thêm 10.000 VND vào thanh toán khi đang bật.</value></data>
+  <data name="Admin" xml:space="preserve"><value>Quản trị viên</value></data>
+  <data name="Amount" xml:space="preserve"><value>Số tiền</value></data>
+  <data name="An item in the cart is not available at this hub." xml:space="preserve"><value>Một món trong giỏ hàng không có tại bếp này.</value></data>
+  <data name="An order can only be edited while it is Placed." xml:space="preserve"><value>Chỉ có thể sửa đơn khi đơn ở trạng thái Đã đặt.</value></data>
+  <data name="An order needs between 1 and 30 lines." xml:space="preserve"><value>Một đơn cần có từ 1 đến 30 dòng.</value></data>
+  <data name="Apple Pay" xml:space="preserve"><value>Apple Pay</value></data>
+  <data name="Apply" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="Approved." xml:space="preserve"><value>Đã được chấp nhận.</value></data>
+  <data name="Assign" xml:space="preserve"><value>Phân công</value></data>
+  <data name="Availability updated." xml:space="preserve"><value>Đã cập nhật tình trạng có sẵn.</value></data>
+  <data name="Available" xml:space="preserve"><value>Có sẵn</value></data>
+  <data name="Available to order" xml:space="preserve"><value>Có thể đặt món</value></data>
+  <data name="Average preparation time" xml:space="preserve"><value>Thời gian chuẩn bị trung bình</value></data>
+  <data name="Back to menu" xml:space="preserve"><value>Quay lại thực đơn</value></data>
+  <data name="Back to order" xml:space="preserve"><value>Quay lại đơn hàng</value></data>
+  <data name="Back to ordering" xml:space="preserve"><value>Quay lại đặt món</value></data>
+  <data name="Brand" xml:space="preserve"><value>Thương hiệu</value></data>
+  <data name="Brand category is required." xml:space="preserve"><value>Vui lòng nhập danh mục thương hiệu.</value></data>
+  <data name="Brand name" xml:space="preserve"><value>Tên thương hiệu</value></data>
+  <data name="Brand name is required." xml:space="preserve"><value>Vui lòng nhập tên thương hiệu.</value></data>
+  <data name="Brand saved." xml:space="preserve"><value>Đã lưu thương hiệu.</value></data>
+  <data name="Brand updated." xml:space="preserve"><value>Đã cập nhật thương hiệu.</value></data>
+  <data name="Brands operated" xml:space="preserve"><value>Thương hiệu kinh doanh</value></data>
+  <data name="By brand category" xml:space="preserve"><value>Theo danh mục thương hiệu</value></data>
+  <data name="By payment method" xml:space="preserve"><value>Theo phương thức thanh toán</value></data>
+  <data name="CURRENT STATUS" xml:space="preserve"><value>TRẠNG THÁI HIỆN TẠI</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Cancel order" xml:space="preserve"><value>Hủy đơn</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Đã hủy</value></data>
+  <data name="Capacity" xml:space="preserve"><value>Sức chứa</value></data>
+  <data name="Capacity (orders)" xml:space="preserve"><value>Sức chứa (đơn)</value></data>
+  <data name="Capacity must be a whole number of at least 1." xml:space="preserve"><value>Sức chứa phải là số nguyên từ 1 trở lên.</value></data>
+  <data name="Cash collected" xml:space="preserve"><value>Đã thu tiền mặt</value></data>
+  <data name="Cash collection must be confirmed before a COD order is Delivered." xml:space="preserve"><value>Phải xác nhận đã thu tiền trước khi đơn thanh toán khi nhận hàng được đánh dấu Đã giao.</value></data>
+  <data name="Cash is only recorded after you tick" xml:space="preserve"><value>Tiền mặt chỉ được ghi nhận sau khi bạn đánh dấu</value></data>
+  <data name="Cash on Delivery" xml:space="preserve"><value>Thanh toán khi nhận hàng</value></data>
+  <data name="Cash on Delivery is only allowed up to 1,000,000 VND." xml:space="preserve"><value>Thanh toán khi nhận hàng chỉ được phép tối đa 1.000.000 VND.</value></data>
+  <data name="Category" xml:space="preserve"><value>Danh mục</value></data>
+  <data name="Checkout" xml:space="preserve"><value>Thanh toán</value></data>
+  <data name="Choose a brand." xml:space="preserve"><value>Vui lòng chọn thương hiệu.</value></data>
+  <data name="Choose a hub" xml:space="preserve"><value>Chọn bếp</value></data>
+  <data name="Choose a kitchen in Ho Chi Minh City, then build your meal." xml:space="preserve"><value>Chọn một bếp tại TP. Hồ Chí Minh, rồi chọn món của bạn.</value></data>
+  <data name="Choose a role." xml:space="preserve"><value>Vui lòng chọn vai trò.</value></data>
+  <data name="Choose an active shipper of the order's hub." xml:space="preserve"><value>Vui lòng chọn một người giao đang hoạt động của bếp xử lý đơn.</value></data>
+  <data name="Choose your hub" xml:space="preserve"><value>Chọn bếp của bạn</value></data>
+  <data name="Code" xml:space="preserve"><value>Mã</value></data>
+  <data name="Collect {0}" xml:space="preserve"><value>Thu {0}</value></data>
+  <data name="Confirm" xml:space="preserve"><value>Xác nhận</value></data>
+  <data name="Confirm Order" xml:space="preserve"><value>Xác nhận đơn hàng</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>Đã xác nhận</value></data>
+  <data name="Continue to checkout" xml:space="preserve"><value>Tiếp tục thanh toán</value></data>
+  <data name="Create Kitchen Staff, Shippers and Admins. Customers register themselves. Deactivated users cannot log in; their past orders stay linked." xml:space="preserve"><value>Tạo nhân viên bếp, người giao hàng và quản trị viên. Khách hàng tự đăng ký. Người dùng bị vô hiệu hóa không thể đăng nhập; các đơn cũ vẫn được giữ liên kết.</value></data>
+  <data name="Create account" xml:space="preserve"><value>Tạo tài khoản</value></data>
+  <data name="Create an account" xml:space="preserve"><value>Tạo tài khoản</value></data>
+  <data name="Create hub" xml:space="preserve"><value>Tạo bếp</value></data>
+  <data name="Create staff account" xml:space="preserve"><value>Tạo tài khoản nhân viên</value></data>
+  <data name="Create voucher" xml:space="preserve"><value>Tạo mã giảm giá</value></data>
+  <data name="Current load" xml:space="preserve"><value>Tải hiện tại</value></data>
+  <data name="Customer" xml:space="preserve"><value>Khách hàng</value></data>
+  <data name="Customer account not found or deactivated." xml:space="preserve"><value>Không tìm thấy tài khoản khách hàng hoặc tài khoản đã bị vô hiệu hóa.</value></data>
+  <data name="Deactivate" xml:space="preserve"><value>Vô hiệu hóa</value></data>
+  <data name="Delivered" xml:space="preserve"><value>Đã giao</value></data>
+  <data name="Delivery D" xml:space="preserve"><value>Phí giao D</value></data>
+  <data name="Delivery address" xml:space="preserve"><value>Địa chỉ giao hàng</value></data>
+  <data name="Delivery details" xml:space="preserve"><value>Thông tin giao hàng</value></data>
+  <data name="Delivery distance is more than 8.0 km." xml:space="preserve"><value>Khoảng cách giao hàng vượt quá 8,0 km.</value></data>
+  <data name="Delivery distance must be between 0 and 8.0 km." xml:space="preserve"><value>Khoảng cách giao hàng phải từ 0 đến 8,0 km.</value></data>
+  <data name="Delivery failed" xml:space="preserve"><value>Giao hàng thất bại</value></data>
+  <data name="Delivery fee D" xml:space="preserve"><value>Phí giao hàng D</value></data>
+  <data name="Delivery fee and discounts are calculated at checkout." xml:space="preserve"><value>Phí giao hàng và giảm giá được tính khi thanh toán.</value></data>
+  <data name="Delivery fees D" xml:space="preserve"><value>Phí giao hàng D</value></data>
+  <data name="Delivery history" xml:space="preserve"><value>Lịch sử giao hàng</value></data>
+  <data name="Demo accounts" xml:space="preserve"><value>Tài khoản demo</value></data>
+  <data name="Demo: the simulated verification code is" xml:space="preserve"><value>Demo: mã xác minh mô phỏng là</value></data>
+  <data name="Description" xml:space="preserve"><value>Mô tả</value></data>
+  <data name="Details" xml:space="preserve"><value>Chi tiết</value></data>
+  <data name="Discount" xml:space="preserve"><value>Giảm giá</value></data>
+  <data name="Distance from {0} (km, simulated)" xml:space="preserve"><value>Khoảng cách từ {0} (km, mô phỏng)</value></data>
+  <data name="Each order's S - Q - V is shared over its lines in proportion to the line subtotals (A-09)." xml:space="preserve"><value>Giá trị S - Q - V của mỗi đơn được chia cho các dòng theo tỷ lệ thành tiền từng dòng (A-09).</value></data>
+  <data name="Edit" xml:space="preserve"><value>Sửa</value></data>
+  <data name="Edit account" xml:space="preserve"><value>Sửa tài khoản</value></data>
+  <data name="Edit brand" xml:space="preserve"><value>Sửa thương hiệu</value></data>
+  <data name="Edit hub" xml:space="preserve"><value>Sửa bếp</value></data>
+  <data name="Edit items" xml:space="preserve"><value>Sửa món</value></data>
+  <data name="Edit menu item" xml:space="preserve"><value>Sửa món</value></data>
+  <data name="Edit order" xml:space="preserve"><value>Sửa đơn hàng</value></data>
+  <data name="Edit voucher" xml:space="preserve"><value>Sửa mã giảm giá</value></data>
+  <data name="Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Email code" xml:space="preserve"><value>Mã email</value></data>
+  <data name="FOOD REVENUE (S - Q - V)" xml:space="preserve"><value>DOANH THU MÓN ĂN (S - Q - V)</value></data>
+  <data name="FRESH FROM YOUR NEIGHBOURHOOD" xml:space="preserve"><value>TƯƠI NGON TỪ KHU PHỐ CỦA BẠN</value></data>
+  <data name="Failed" xml:space="preserve"><value>Thất bại</value></data>
+  <data name="Failed delivery recorded." xml:space="preserve"><value>Đã ghi nhận giao hàng thất bại.</value></data>
+  <data name="Fees, surcharges and rounding" xml:space="preserve"><value>Phí, phụ phí và làm tròn</value></data>
+  <data name="Fixed amount (VND)" xml:space="preserve"><value>Số tiền cố định (VND)</value></data>
+  <data name="Food revenue (S - Q - V)" xml:space="preserve"><value>Doanh thu món ăn (S - Q - V)</value></data>
+  <data name="Foreign tourist" xml:space="preserve"><value>Du khách nước ngoài</value></data>
+  <data name="Freshly made. Locally delivered." xml:space="preserve"><value>Làm mới mỗi ngày. Giao tận nơi.</value></data>
+  <data name="From" xml:space="preserve"><value>Từ</value></data>
+  <data name="Full" xml:space="preserve"><value>Đầy</value></data>
+  <data name="Full name" xml:space="preserve"><value>Họ và tên</value></data>
+  <data name="Full name is required." xml:space="preserve"><value>Vui lòng nhập họ và tên.</value></data>
+  <data name="Global heavy-rain surcharge" xml:space="preserve"><value>Phụ phí mưa lớn toàn hệ thống</value></data>
+  <data name="Good food. Less waiting." xml:space="preserve"><value>Món ngon. Chờ ít hơn.</value></data>
+  <data name="Grand total" xml:space="preserve"><value>Tổng cộng chung</value></data>
+  <data name="Heavy rain R2" xml:space="preserve"><value>Mưa lớn R2</value></data>
+  <data name="Heavy-rain surcharge R2" xml:space="preserve"><value>Phụ phí mưa lớn R2</value></data>
+  <data name="Heavy-rain surcharges R2" xml:space="preserve"><value>Phụ phí mưa lớn R2</value></data>
+  <data name="Ho Chi Minh City" xml:space="preserve"><value>TP. Hồ Chí Minh</value></data>
+  <data name="Hotel (optional)" xml:space="preserve"><value>Khách sạn (không bắt buộc)</value></data>
+  <data name="Hub" xml:space="preserve"><value>Bếp</value></data>
+  <data name="Hub (Kitchen Staff and Shippers)" xml:space="preserve"><value>Bếp (nhân viên bếp và người giao hàng)</value></data>
+  <data name="Hub capacity must be a whole number of at least 1." xml:space="preserve"><value>Sức chứa của bếp phải là số nguyên từ 1 trở lên.</value></data>
+  <data name="Hub deactivated." xml:space="preserve"><value>Đã vô hiệu hóa bếp.</value></data>
+  <data name="Hub name" xml:space="preserve"><value>Tên bếp</value></data>
+  <data name="Hub name is required." xml:space="preserve"><value>Vui lòng nhập tên bếp.</value></data>
+  <data name="Hub reactivated." xml:space="preserve"><value>Đã kích hoạt lại bếp.</value></data>
+  <data name="Hub saved." xml:space="preserve"><value>Đã lưu bếp.</value></data>
+  <data name="Hub utilization" xml:space="preserve"><value>Công suất sử dụng bếp</value></data>
+  <data name="Hubs" xml:space="preserve"><value>Cửa hàng bếp</value></data>
+  <data name="Hubs &amp; capacity" xml:space="preserve"><value>Bếp &amp; công suất</value></data>
+  <data name="Inactive" xml:space="preserve"><value>Ngưng hoạt động</value></data>
+  <data name="Item name" xml:space="preserve"><value>Tên món</value></data>
+  <data name="Item name is required." xml:space="preserve"><value>Vui lòng nhập tên món.</value></data>
+  <data name="Item subtotal must be at least 50,000 VND." xml:space="preserve"><value>Tạm tính món ăn phải từ 50.000 VND trở lên.</value></data>
+  <data name="Item updated." xml:space="preserve"><value>Đã cập nhật món.</value></data>
+  <data name="Items" xml:space="preserve"><value>Món</value></data>
+  <data name="KITCHEN OPERATIONS" xml:space="preserve"><value>VẬN HÀNH BẾP</value></data>
+  <data name="Kitchen" xml:space="preserve"><value>Bếp</value></data>
+  <data name="Kitchen Staff" xml:space="preserve"><value>Nhân viên bếp</value></data>
+  <data name="Kitchen Staff and Shippers must be linked to an active hub." xml:space="preserve"><value>Nhân viên bếp và người giao hàng phải được gắn với một bếp đang hoạt động.</value></data>
+  <data name="Kitchen queue" xml:space="preserve"><value>Hàng đợi bếp</value></data>
+  <data name="KitchenStaff" xml:space="preserve"><value>Nhân viên bếp</value></data>
+  <data name="LAST-MILE OPERATIONS" xml:space="preserve"><value>VẬN HÀNH GIAO HÀNG CHẶNG CUỐI</value></data>
+  <data name="Language" xml:space="preserve"><value>Ngôn ngữ</value></data>
+  <data name="Line" xml:space="preserve"><value>Khoản mục</value></data>
+  <data name="Load" xml:space="preserve"><value>Tải</value></data>
+  <data name="Local customer" xml:space="preserve"><value>Khách trong nước</value></data>
+  <data name="Log in" xml:space="preserve"><value>Đăng nhập</value></data>
+  <data name="Log in to order" xml:space="preserve"><value>Đăng nhập để đặt món</value></data>
+  <data name="Log out" xml:space="preserve"><value>Đăng xuất</value></data>
+  <data name="Login" xml:space="preserve"><value>Đăng nhập</value></data>
+  <data name="Login:" xml:space="preserve"><value>Tên đăng nhập:</value></data>
+  <data name="Manage kitchen availability across Ho Chi Minh City." xml:space="preserve"><value>Quản lý tình trạng hoạt động của các bếp tại TP. Hồ Chí Minh.</value></data>
+  <data name="Mark Ready" xml:space="preserve"><value>Đánh dấu sẵn sàng</value></data>
+  <data name="Marked as delivered." xml:space="preserve"><value>Đã đánh dấu là đã giao.</value></data>
+  <data name="Max discount (VND)" xml:space="preserve"><value>Giảm tối đa (VND)</value></data>
+  <data name="Maximum discount cannot be negative." xml:space="preserve"><value>Mức giảm tối đa không được âm.</value></data>
+  <data name="Menu" xml:space="preserve"><value>Thực đơn</value></data>
+  <data name="Menu &amp; brands" xml:space="preserve"><value>Thực đơn &amp; thương hiệu</value></data>
+  <data name="Menu item saved." xml:space="preserve"><value>Đã lưu món.</value></data>
+  <data name="Min subtotal" xml:space="preserve"><value>Tạm tính tối thiểu</value></data>
+  <data name="Minimum subtotal (VND)" xml:space="preserve"><value>Tạm tính tối thiểu (VND)</value></data>
+  <data name="Minimum subtotal cannot be negative." xml:space="preserve"><value>Tạm tính tối thiểu không được âm.</value></data>
+  <data name="MoMo" xml:space="preserve"><value>MoMo</value></data>
+  <data name="My deliveries" xml:space="preserve"><value>Đơn giao của tôi</value></data>
+  <data name="My orders" xml:space="preserve"><value>Đơn của tôi</value></data>
+  <data name="Name" xml:space="preserve"><value>Tên</value></data>
+  <data name="Nationality" xml:space="preserve"><value>Quốc tịch</value></data>
+  <data name="Nationality is required." xml:space="preserve"><value>Vui lòng nhập quốc tịch.</value></data>
+  <data name="Net food amount" xml:space="preserve"><value>Tiền món ăn thuần</value></data>
+  <data name="New account instead" xml:space="preserve"><value>Tạo tài khoản mới</value></data>
+  <data name="New brand" xml:space="preserve"><value>Thương hiệu mới</value></data>
+  <data name="New menu item" xml:space="preserve"><value>Món mới</value></data>
+  <data name="New voucher instead" xml:space="preserve"><value>Tạo mã giảm giá mới</value></data>
+  <data name="No account?" xml:space="preserve"><value>Chưa có tài khoản?</value></data>
+  <data name="No hidden fees" xml:space="preserve"><value>Không có phí ẩn</value></data>
+  <data name="No map service is used (A-04). Orders above 8.0 km are refused." xml:space="preserve"><value>Không dùng dịch vụ bản đồ (A-04). Đơn trên 8,0 km sẽ bị từ chối.</value></data>
+  <data name="No open orders right now." xml:space="preserve"><value>Hiện không có đơn đang mở.</value></data>
+  <data name="No orders in this period." xml:space="preserve"><value>Không có đơn nào trong khoảng thời gian này.</value></data>
+  <data name="Normal" xml:space="preserve"><value>Bình thường</value></data>
+  <data name="NotApplicable" xml:space="preserve"><value>Không áp dụng</value></data>
+  <data name="Nothing was collected." xml:space="preserve"><value>Chưa thu khoản nào.</value></data>
+  <data name="OFF" xml:space="preserve"><value>TẮT</value></data>
+  <data name="ON" xml:space="preserve"><value>BẬT</value></data>
+  <data name="ORDERS COUNTED" xml:space="preserve"><value>SỐ ĐƠN ĐƯỢC TÍNH</value></data>
+  <data name="OTP code" xml:space="preserve"><value>Mã OTP</value></data>
+  <data name="One last step to something delicious." xml:space="preserve"><value>Chỉ còn một bước nữa là có món ngon.</value></data>
+  <data name="One voucher per order. Percent vouchers apply to the subtotal after the Quiet Kitchen discount and are limited by the maximum discount." xml:space="preserve"><value>Mỗi đơn một mã giảm giá. Mã phần trăm áp dụng cho tạm tính sau giảm giá bếp vắng và bị giới hạn bởi mức giảm tối đa.</value></data>
+  <data name="Only Kitchen Staff, Shipper and Admin accounts are created here." xml:space="preserve"><value>Chỉ tạo tài khoản nhân viên bếp, người giao hàng và quản trị viên tại đây.</value></data>
+  <data name="Only customers can place orders." xml:space="preserve"><value>Chỉ khách hàng mới có thể đặt món.</value></data>
+  <data name="Only the methods of your customer group are offered. Cash on Delivery is limited to 1,000,000 VND." xml:space="preserve"><value>Chỉ hiển thị các phương thức dành cho nhóm khách của bạn. Thanh toán khi nhận hàng tối đa 1.000.000 VND.</value></data>
+  <data name="Order" xml:space="preserve"><value>Đặt món</value></data>
+  <data name="Order / customer" xml:space="preserve"><value>Đơn / khách hàng</value></data>
+  <data name="Order cancelled." xml:space="preserve"><value>Đã hủy đơn hàng.</value></data>
+  <data name="Order confirmed." xml:space="preserve"><value>Đã xác nhận đơn hàng.</value></data>
+  <data name="Order is ready; a shipper was assigned." xml:space="preserve"><value>Đơn đã sẵn sàng; đã phân công người giao hàng.</value></data>
+  <data name="Order not found." xml:space="preserve"><value>Không tìm thấy đơn hàng.</value></data>
+  <data name="Order received by hub" xml:space="preserve"><value>Bếp đã nhận đơn</value></data>
+  <data name="Order rejected." xml:space="preserve"><value>Đã từ chối đơn hàng.</value></data>
+  <data name="Order summary" xml:space="preserve"><value>Tóm tắt đơn hàng</value></data>
+  <data name="Order totals" xml:space="preserve"><value>Tổng đơn hàng</value></data>
+  <data name="Order updated." xml:space="preserve"><value>Đã cập nhật đơn hàng.</value></data>
+  <data name="Order {0} placed." xml:space="preserve"><value>Đã đặt đơn {0}.</value></data>
+  <data name="Orders" xml:space="preserve"><value>Đơn hàng</value></data>
+  <data name="Orders handled" xml:space="preserve"><value>Số đơn đã xử lý</value></data>
+  <data name="Orders handled = orders that reached Confirmed. Average preparation time = Ready minus Confirmed, only for orders that reached Ready." xml:space="preserve"><value>Số đơn đã xử lý = các đơn đã đến trạng thái Đã xác nhận. Thời gian chuẩn bị trung bình = Sẵn sàng trừ Đã xác nhận, chỉ tính các đơn đã Sẵn sàng.</value></data>
+  <data name="Out for Delivery" xml:space="preserve"><value>Đang giao</value></data>
+  <data name="OutForDelivery" xml:space="preserve"><value>Đang giao</value></data>
+  <data name="PLATFORM CONTROLS" xml:space="preserve"><value>QUẢN TRỊ HỆ THỐNG</value></data>
+  <data name="Paid" xml:space="preserve"><value>Đã thanh toán</value></data>
+  <data name="Paid online ({0})" xml:space="preserve"><value>Đã thanh toán trực tuyến ({0})</value></data>
+  <data name="Passport number (6 to 9 letters or digits)" xml:space="preserve"><value>Số hộ chiếu (6 đến 9 chữ cái hoặc chữ số)</value></data>
+  <data name="Passport number must be 6 to 9 letters or digits." xml:space="preserve"><value>Số hộ chiếu phải gồm 6 đến 9 chữ cái hoặc chữ số.</value></data>
+  <data name="Password" xml:space="preserve"><value>Mật khẩu</value></data>
+  <data name="Password (at least 8 characters)" xml:space="preserve"><value>Mật khẩu (ít nhất 8 ký tự)</value></data>
+  <data name="Password must be at least 8 characters." xml:space="preserve"><value>Mật khẩu phải có ít nhất 8 ký tự.</value></data>
+  <data name="PayPal" xml:space="preserve"><value>PayPal</value></data>
+  <data name="Payment" xml:space="preserve"><value>Thanh toán</value></data>
+  <data name="Payment declined by the gateway." xml:space="preserve"><value>Cổng thanh toán đã từ chối giao dịch.</value></data>
+  <data name="Payment method" xml:space="preserve"><value>Phương thức thanh toán</value></data>
+  <data name="Pending" xml:space="preserve"><value>Đang chờ</value></data>
+  <data name="Percent" xml:space="preserve"><value>Phần trăm</value></data>
+  <data name="Phone" xml:space="preserve"><value>Số điện thoại</value></data>
+  <data name="Phone number must have 10 digits and start with 03, 05, 07, 08 or 09." xml:space="preserve"><value>Số điện thoại phải có 10 chữ số và bắt đầu bằng 03, 05, 07, 08 hoặc 09.</value></data>
+  <data name="Phone number, passport number or staff username" xml:space="preserve"><value>Số điện thoại, số hộ chiếu hoặc tên đăng nhập nhân viên</value></data>
+  <data name="Pick a hub above to see its menu." xml:space="preserve"><value>Chọn một bếp ở trên để xem thực đơn.</value></data>
+  <data name="Pick up" xml:space="preserve"><value>Lấy hàng</value></data>
+  <data name="Pick up orders when the kitchen marks them Ready." xml:space="preserve"><value>Lấy đơn khi bếp đánh dấu Sẵn sàng.</value></data>
+  <data name="Picked up." xml:space="preserve"><value>Đã lấy hàng.</value></data>
+  <data name="Placed" xml:space="preserve"><value>Đã đặt</value></data>
+  <data name="Please check the numbers and dates you entered." xml:space="preserve"><value>Vui lòng kiểm tra lại các số và ngày bạn đã nhập.</value></data>
+  <data name="Please choose a payment method." xml:space="preserve"><value>Vui lòng chọn phương thức thanh toán.</value></data>
+  <data name="Please enter a delivery address." xml:space="preserve"><value>Vui lòng nhập địa chỉ giao hàng.</value></data>
+  <data name="Please enter a valid email address." xml:space="preserve"><value>Vui lòng nhập địa chỉ email hợp lệ.</value></data>
+  <data name="Please go back to the menu and change your cart." xml:space="preserve"><value>Vui lòng quay lại thực đơn và chỉnh giỏ hàng.</value></data>
+  <data name="Prepare" xml:space="preserve"><value>Chuẩn bị</value></data>
+  <data name="Preparing" xml:space="preserve"><value>Đang chuẩn bị</value></data>
+  <data name="Preparing started." xml:space="preserve"><value>Đã bắt đầu chuẩn bị.</value></data>
+  <data name="Price (whole VND)" xml:space="preserve"><value>Giá (VND, số nguyên)</value></data>
+  <data name="Price must be a whole number of VND greater than 0." xml:space="preserve"><value>Giá phải là số nguyên VND lớn hơn 0.</value></data>
+  <data name="Quantity of {0}" xml:space="preserve"><value>Số lượng {0}</value></data>
+  <data name="Quantity per line must be between 1 and 20." xml:space="preserve"><value>Số lượng mỗi dòng phải từ 1 đến 20.</value></data>
+  <data name="Quiet Kitchen" xml:space="preserve"><value>Bếp vắng</value></data>
+  <data name="Quiet Kitchen Q" xml:space="preserve"><value>Bếp vắng Q</value></data>
+  <data name="Quiet Kitchen discount Q" xml:space="preserve"><value>Giảm giá bếp vắng Q</value></data>
+  <data name="Quiet Kitchen orders" xml:space="preserve"><value>Số đơn bếp vắng</value></data>
+  <data name="R1: orders that are not Cancelled or Failed, by the date they were placed." xml:space="preserve"><value>R1: các đơn không bị Hủy hoặc Thất bại, theo ngày đặt.</value></data>
+  <data name="R2: kitchen activity per hub for orders placed in the period. Current load is live." xml:space="preserve"><value>R2: hoạt động của từng bếp với các đơn đặt trong kỳ. Tải hiện tại là số liệu thời gian thực.</value></data>
+  <data name="REPORTS" xml:space="preserve"><value>BÁO CÁO</value></data>
+  <data name="Reactivate" xml:space="preserve"><value>Kích hoạt lại</value></data>
+  <data name="Ready" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="Reason (required)" xml:space="preserve"><value>Lý do (bắt buộc)</value></data>
+  <data name="Reason, e.g. customer unreachable" xml:space="preserve"><value>Lý do, ví dụ: không liên lạc được khách</value></data>
+  <data name="Refunded" xml:space="preserve"><value>Đã hoàn tiền</value></data>
+  <data name="Refunded in full (simulated)." xml:space="preserve"><value>Đã hoàn tiền đầy đủ (mô phỏng).</value></data>
+  <data name="Register" xml:space="preserve"><value>Đăng ký</value></data>
+  <data name="Reject" xml:space="preserve"><value>Từ chối</value></data>
+  <data name="Remove" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Remove my voucher (needed if the new subtotal is below its minimum)" xml:space="preserve"><value>Bỏ mã giảm giá của tôi (cần nếu tạm tính mới thấp hơn mức tối thiểu)</value></data>
+  <data name="Removed" xml:space="preserve"><value>Đã xóa</value></data>
+  <data name="Removing a brand or item hides it from new orders; old orders keep their own prices." xml:space="preserve"><value>Xóa thương hiệu hoặc món sẽ ẩn khỏi đơn mới; các đơn cũ vẫn giữ giá của chúng.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Khôi phục</value></data>
+  <data name="Revenue" xml:space="preserve"><value>Doanh thu</value></data>
+  <data name="Revenue report" xml:space="preserve"><value>Báo cáo doanh thu</value></data>
+  <data name="Role" xml:space="preserve"><value>Vai trò</value></data>
+  <data name="Role {0} is not allowed to perform this function (403)." xml:space="preserve"><value>Vai trò {0} không được phép thực hiện chức năng này (403).</value></data>
+  <data name="Room" xml:space="preserve"><value>Phòng</value></data>
+  <data name="Rounded to nearest 1,000 VND" xml:space="preserve"><value>Làm tròn đến 1.000 VND gần nhất</value></data>
+  <data name="Rounding to nearest 1,000 VND" xml:space="preserve"><value>Làm tròn đến 1.000 VND gần nhất</value></data>
+  <data name="Rush R" xml:space="preserve"><value>Phụ phí R</value></data>
+  <data name="Rush-hour surcharge R" xml:space="preserve"><value>Phụ phí giờ cao điểm R</value></data>
+  <data name="Rush-hour surcharges R" xml:space="preserve"><value>Phụ phí giờ cao điểm R</value></data>
+  <data name="SAIGONBITE / HO CHI MINH CITY" xml:space="preserve"><value>SAIGONBITE / TP. HỒ CHÍ MINH</value></data>
+  <data name="SaigonBite" xml:space="preserve"><value>SaigonBite</value></data>
+  <data name="Sandwiches" xml:space="preserve"><value>Bánh mì</value></data>
+  <data name="Save 10% • below 30%" xml:space="preserve"><value>Giảm 10% • dưới 30%</value></data>
+  <data name="Save account" xml:space="preserve"><value>Lưu tài khoản</value></data>
+  <data name="Save brand" xml:space="preserve"><value>Lưu thương hiệu</value></data>
+  <data name="Save changes" xml:space="preserve"><value>Lưu thay đổi</value></data>
+  <data name="Save hub" xml:space="preserve"><value>Lưu bếp</value></data>
+  <data name="Save item" xml:space="preserve"><value>Lưu món</value></data>
+  <data name="Save voucher" xml:space="preserve"><value>Lưu mã giảm giá</value></data>
+  <data name="Secure payment (simulated)" xml:space="preserve"><value>Thanh toán an toàn (mô phỏng)</value></data>
+  <data name="Set available" xml:space="preserve"><value>Đặt là có sẵn</value></data>
+  <data name="Set unavailable" xml:space="preserve"><value>Đặt là hết hàng</value></data>
+  <data name="Shipper" xml:space="preserve"><value>Người giao hàng</value></data>
+  <data name="Shipper assigned, waiting for pickup" xml:space="preserve"><value>Đã phân công người giao, đang chờ lấy hàng</value></data>
+  <data name="Shipper assigned." xml:space="preserve"><value>Đã phân công người giao hàng.</value></data>
+  <data name="Shipper pickup. Reject is only possible while an order is Placed." xml:space="preserve"><value>Người giao lấy hàng. Chỉ có thể từ chối khi đơn ở trạng thái Đã đặt.</value></data>
+  <data name="Show report" xml:space="preserve"><value>Xem báo cáo</value></data>
+  <data name="Status" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="Status history" xml:space="preserve"><value>Lịch sử trạng thái</value></data>
+  <data name="Subtotal S" xml:space="preserve"><value>Tạm tính S</value></data>
+  <data name="Subtotal is below the voucher's minimum subtotal." xml:space="preserve"><value>Tạm tính thấp hơn mức tối thiểu của mã giảm giá.</value></data>
+  <data name="TOTAL REVENUE" xml:space="preserve"><value>TỔNG DOANH THU</value></data>
+  <data name="The end date must not be before the start date." xml:space="preserve"><value>Ngày kết thúc không được trước ngày bắt đầu.</value></data>
+  <data name="The latest 50 orders. Admins can cancel a Confirmed order and assign a shipper to a Ready order." xml:space="preserve"><value>50 đơn gần nhất. Quản trị viên có thể hủy đơn Đã xác nhận và phân công người giao cho đơn Sẵn sàng.</value></data>
+  <data name="The verification code is wrong." xml:space="preserve"><value>Mã xác minh không đúng.</value></data>
+  <data name="This hub does not exist or is not active." xml:space="preserve"><value>Bếp này không tồn tại hoặc không hoạt động.</value></data>
+  <data name="This hub is full (load 90% or above). Please choose another hub." xml:space="preserve"><value>Bếp này đã đầy (tải từ 90% trở lên). Vui lòng chọn bếp khác.</value></data>
+  <data name="This hub still has open orders. Complete or cancel them first." xml:space="preserve"><value>Bếp này vẫn còn đơn đang mở. Hãy hoàn tất hoặc hủy chúng trước.</value></data>
+  <data name="This hub still has open orders. Deactivate the kitchen account after they are completed." xml:space="preserve"><value>Bếp này vẫn còn đơn đang mở. Hãy vô hiệu hóa tài khoản bếp sau khi các đơn hoàn tất.</value></data>
+  <data name="This is not your order." xml:space="preserve"><value>Đây không phải đơn hàng của bạn.</value></data>
+  <data name="This kitchen account is not linked to a hub." xml:space="preserve"><value>Tài khoản bếp này chưa được gắn với bếp nào.</value></data>
+  <data name="This phone number, passport number or username is already registered." xml:space="preserve"><value>Số điện thoại, số hộ chiếu hoặc tên đăng nhập này đã được đăng ký.</value></data>
+  <data name="This shipper still has deliveries in progress." xml:space="preserve"><value>Người giao này vẫn còn đơn đang giao.</value></data>
+  <data name="This voucher code already exists." xml:space="preserve"><value>Mã giảm giá này đã tồn tại.</value></data>
+  <data name="Time" xml:space="preserve"><value>Thời gian</value></data>
+  <data name="To" xml:space="preserve"><value>Đến</value></data>
+  <data name="To be collected by the shipper." xml:space="preserve"><value>Người giao hàng sẽ thu tiền.</value></data>
+  <data name="Today’s menu" xml:space="preserve"><value>Thực đơn hôm nay</value></data>
+  <data name="Toggle heavy rain" xml:space="preserve"><value>Bật/tắt mưa lớn</value></data>
+  <data name="Total" xml:space="preserve"><value>Tổng cộng</value></data>
+  <data name="Track" xml:space="preserve"><value>Theo dõi</value></data>
+  <data name="Transition {0} to {1} is not allowed." xml:space="preserve"><value>Không được phép chuyển từ {0} sang {1}.</value></data>
+  <data name="Type" xml:space="preserve"><value>Loại</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Hết hàng</value></data>
+  <data name="Unknown payment method '{0}'." xml:space="preserve"><value>Phương thức thanh toán '{0}' không hợp lệ.</value></data>
+  <data name="User accounts" xml:space="preserve"><value>Tài khoản người dùng</value></data>
+  <data name="Username (login)" xml:space="preserve"><value>Tên đăng nhập</value></data>
+  <data name="Username must have at least 3 characters and no spaces." xml:space="preserve"><value>Tên đăng nhập phải có ít nhất 3 ký tự và không có khoảng trắng.</value></data>
+  <data name="Users" xml:space="preserve"><value>Người dùng</value></data>
+  <data name="Utilization" xml:space="preserve"><value>Công suất</value></data>
+  <data name="VNPay" xml:space="preserve"><value>VNPay</value></data>
+  <data name="Valid" xml:space="preserve"><value>Hiệu lực</value></data>
+  <data name="Valid from" xml:space="preserve"><value>Có hiệu lực từ</value></data>
+  <data name="Valid to" xml:space="preserve"><value>Có hiệu lực đến</value></data>
+  <data name="Value" xml:space="preserve"><value>Giá trị</value></data>
+  <data name="Vietnamese mobile number (10 digits, starts 03, 05, 07, 08 or 09)" xml:space="preserve"><value>Số điện thoại Việt Nam (10 chữ số, bắt đầu bằng 03, 05, 07, 08 hoặc 09)</value></data>
+  <data name="Vietnamese noodles" xml:space="preserve"><value>Món nước Việt Nam</value></data>
+  <data name="Voucher V" xml:space="preserve"><value>Mã giảm giá V</value></data>
+  <data name="Voucher activated." xml:space="preserve"><value>Đã kích hoạt mã giảm giá.</value></data>
+  <data name="Voucher code" xml:space="preserve"><value>Mã giảm giá</value></data>
+  <data name="Voucher code is required and cannot contain spaces." xml:space="preserve"><value>Cần nhập mã giảm giá và mã không được chứa khoảng trắng.</value></data>
+  <data name="Voucher code not found." xml:space="preserve"><value>Không tìm thấy mã giảm giá.</value></data>
+  <data name="Voucher deactivated." xml:space="preserve"><value>Đã vô hiệu hóa mã giảm giá.</value></data>
+  <data name="Voucher is not active." xml:space="preserve"><value>Mã giảm giá không còn hoạt động.</value></data>
+  <data name="Voucher is outside its validity dates." xml:space="preserve"><value>Mã giảm giá đã ngoài thời hạn hiệu lực.</value></data>
+  <data name="Voucher saved." xml:space="preserve"><value>Đã lưu mã giảm giá.</value></data>
+  <data name="Voucher value must be greater than 0." xml:space="preserve"><value>Giá trị mã giảm giá phải lớn hơn 0.</value></data>
+  <data name="Vouchers" xml:space="preserve"><value>Mã giảm giá</value></data>
+  <data name="Waiting for an Admin to assign a shipper" xml:space="preserve"><value>Đang chờ quản trị viên phân công người giao hàng</value></data>
+  <data name="Wrong login or password, or the account is deactivated." xml:space="preserve"><value>Sai tên đăng nhập hoặc mật khẩu, hoặc tài khoản đã bị vô hiệu hóa.</value></data>
+  <data name="YOUR ORDER, EVERY STEP" xml:space="preserve"><value>ĐƠN CỦA BẠN, TỪNG BƯỚC</value></data>
+  <data name="You are not allowed to see this order (403)." xml:space="preserve"><value>Bạn không được phép xem đơn hàng này (403).</value></data>
+  <data name="You can cancel before preparation starts. Online payments are refunded in full." xml:space="preserve"><value>Bạn có thể hủy trước khi bắt đầu chuẩn bị. Thanh toán trực tuyến được hoàn tiền đầy đủ.</value></data>
+  <data name="You can change the items while the order is Placed. The price is recalculated with the time, hub load and rain flag stored when you ordered." xml:space="preserve"><value>Bạn có thể đổi món khi đơn ở trạng thái Đã đặt. Giá được tính lại theo thời gian, tải của bếp và tình trạng mưa đã lưu lúc bạn đặt.</value></data>
+  <data name="You cannot deactivate your own account." xml:space="preserve"><value>Bạn không thể vô hiệu hóa tài khoản của chính mình.</value></data>
+  <data name="You have not placed an order yet." xml:space="preserve"><value>Bạn chưa đặt đơn nào.</value></data>
+  <data name="Your next deliveries" xml:space="preserve"><value>Các đơn giao tiếp theo của bạn</value></data>
+  <data name="Your role is not allowed to use this page." xml:space="preserve"><value>Vai trò của bạn không được phép dùng trang này.</value></data>
+  <data name="brands" xml:space="preserve"><value>thương hiệu</value></data>
+  <data name="by {0}" xml:space="preserve"><value>bởi {0}</value></data>
+  <data name="capacity" xml:space="preserve"><value>sức chứa</value></data>
+  <data name="customer" xml:space="preserve"><value>khách hàng</value></data>
+  <data name="e.g. Vietnamese noodles" xml:space="preserve"><value>ví dụ: Món nước Việt Nam</value></data>
+  <data name="max" xml:space="preserve"><value>tối đa</value></data>
+  <data name="password" xml:space="preserve"><value>mật khẩu</value></data>
+  <data name="tourist" xml:space="preserve"><value>du khách</value></data>
+  <data name="{0} active" xml:space="preserve"><value>{0} đang xử lý</value></data>
+  <data name="{0} assigned orders" xml:space="preserve"><value>{0} đơn được giao</value></data>
+  <data name="{0} is not offered to this customer group." xml:space="preserve"><value>{0} không dành cho nhóm khách hàng này.</value></data>
+  <data name="{0} items · prices in VND · quantity 1–20 per item" xml:space="preserve"><value>{0} món · giá tính bằng VND · số lượng 1–20 mỗi món</value></data>
+  <data name="{0} load" xml:space="preserve"><value>Tải {0}</value></data>
+  <data name="{0} may not change an order from {1} to {2}." xml:space="preserve"><value>{0} không được phép đổi đơn từ {1} sang {2}.</value></data>
+  <data name="{0} min" xml:space="preserve"><value>{0} phút</value></data>
+  <data name="{0} of {1} slots in use" xml:space="preserve"><value>Đang dùng {0}/{1} chỗ</value></data>
+</root>

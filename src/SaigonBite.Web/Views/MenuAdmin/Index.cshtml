@@ -1,8 +1,8 @@
 @model MenuPageModel
-@{ ViewData["Title"] = "Menu & brands"; }
-<div class="sb-eyebrow">PLATFORM CONTROLS</div>
-<h1 class="sb-h1">Menu &amp; brands</h1>
-<p class="text-muted">Removing a brand or item hides it from new orders; old orders keep their own prices.</p>
+@{ ViewData["Title"] = Localizer["Menu & brands"].Value; }
+<div class="sb-eyebrow">@Localizer["PLATFORM CONTROLS"]</div>
+<h1 class="sb-h1">@Localizer["Menu"] &amp; @Localizer["brands"]</h1>
+<p class="text-muted">@Localizer["Removing a brand or item hides it from new orders; old orders keep their own prices."]</p>
 
 <div class="row g-4">
     <div class="col-lg-7">
@@ -12,10 +12,10 @@
                 <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
                     <div><span class="fw-semibold fs-5">@b.Name</span> <span class="small text-muted">@b.Category</span></div>
                     <div class="text-nowrap">
-                        <a class="btn btn-sm sb-btn-outline" asp-action="Index" asp-route-editBrand="@b.Id">Edit</a>
+                        <a class="btn btn-sm sb-btn-outline" asp-action="Index" asp-route-editBrand="@b.Id">@Localizer["Edit"]</a>
                         <form asp-action="BrandActive" method="post" class="d-inline">
                             <input type="hidden" name="id" value="@b.Id" /><input type="hidden" name="active" value="@((!b.IsActive).ToString().ToLower())" />
-                            <button class="btn btn-sm @(b.IsActive ? "sb-btn-danger" : "sb-btn-outline")">@(b.IsActive ? "Remove" : "Restore")</button>
+                            <button class="btn btn-sm @(b.IsActive ? "sb-btn-danger" : "sb-btn-outline")">@(b.IsActive ? Localizer["Remove"] : Localizer["Restore"])</button>
                         </form>
                     </div>
                 </div>
@@ -26,19 +26,19 @@
                         <tr class="@(i.IsActive ? "" : "opacity-50")">
                             <td class="fw-semibold">@i.Name <div class="small text-muted fw-normal">@i.Description</div></td>
                             <td>@Fmt.Vnd(i.Price)</td>
-                            <td>@(!i.IsActive ? "Removed" : i.IsAvailable ? "Available" : "Unavailable")</td>
+                            <td>@(!i.IsActive ? Localizer["Removed"] : i.IsAvailable ? Localizer["Available"] : Localizer["Unavailable"])</td>
                             <td class="text-end text-nowrap">
-                                <a class="btn btn-sm sb-btn-outline" asp-action="Index" asp-route-editItem="@i.Id">Edit</a>
+                                <a class="btn btn-sm sb-btn-outline" asp-action="Index" asp-route-editItem="@i.Id">@Localizer["Edit"]</a>
                                 @if (i.IsActive)
                                 {
                                     <form asp-action="ItemAvailable" method="post" class="d-inline">
                                         <input type="hidden" name="id" value="@i.Id" /><input type="hidden" name="available" value="@((!i.IsAvailable).ToString().ToLower())" />
-                                        <button class="btn btn-sm sb-btn-outline">@(i.IsAvailable ? "Set unavailable" : "Set available")</button>
+                                        <button class="btn btn-sm sb-btn-outline">@(i.IsAvailable ? Localizer["Set unavailable"] : Localizer["Set available"])</button>
                                     </form>
                                 }
                                 <form asp-action="ItemActive" method="post" class="d-inline">
                                     <input type="hidden" name="id" value="@i.Id" /><input type="hidden" name="active" value="@((!i.IsActive).ToString().ToLower())" />
-                                    <button class="btn btn-sm @(i.IsActive ? "sb-btn-danger" : "sb-btn-outline")">@(i.IsActive ? "Remove" : "Restore")</button>
+                                    <button class="btn btn-sm @(i.IsActive ? "sb-btn-danger" : "sb-btn-outline")">@(i.IsActive ? Localizer["Remove"] : Localizer["Restore"])</button>
                                 </form>
                             </td>
                         </tr>
@@ -51,34 +51,34 @@
 
     <div class="col-lg-5">
         <div class="sb-card p-4 mb-3">
-            <h2 class="h5 mb-3">@(Model.BrandForm.Id is null ? "New brand" : "Edit brand")</h2>
+            <h2 class="h5 mb-3">@(Model.BrandForm.Id is null ? Localizer["New brand"] : Localizer["Edit brand"])</h2>
             <form asp-action="SaveBrand" method="post">
                 <input type="hidden" name="Id" value="@Model.BrandForm.Id" />
-                <label class="form-label small fw-semibold">Brand name</label>
+                <label class="form-label small fw-semibold">@Localizer["Brand name"]</label>
                 <input class="form-control mb-3" name="Name" value="@Model.BrandForm.Name" />
-                <label class="form-label small fw-semibold">Category</label>
-                <input class="form-control mb-3" name="Category" value="@Model.BrandForm.Category" placeholder="e.g. Vietnamese noodles" />
-                <button class="btn sb-btn w-100">Save brand</button>
+                <label class="form-label small fw-semibold">@Localizer["Category"]</label>
+                <input class="form-control mb-3" name="Category" value="@Model.BrandForm.Category" placeholder="@Localizer["e.g. Vietnamese noodles"]" />
+                <button class="btn sb-btn w-100">@Localizer["Save brand"]</button>
             </form>
         </div>
         <div class="sb-card p-4">
-            <h2 class="h5 mb-3">@(Model.ItemForm.Id is null ? "New menu item" : "Edit menu item")</h2>
+            <h2 class="h5 mb-3">@(Model.ItemForm.Id is null ? Localizer["New menu item"] : Localizer["Edit menu item"])</h2>
             <form asp-action="SaveItem" method="post">
                 <input type="hidden" name="Id" value="@Model.ItemForm.Id" />
-                <label class="form-label small fw-semibold">Brand</label>
+                <label class="form-label small fw-semibold">@Localizer["Brand"]</label>
                 <select class="form-select mb-3" name="BrandId">
                     @foreach (var b in Model.Brands.Where(b => b.IsActive))
                     {
                         <option value="@b.Id" selected="@(Model.ItemForm.BrandId == b.Id)">@b.Name</option>
                     }
                 </select>
-                <label class="form-label small fw-semibold">Item name</label>
+                <label class="form-label small fw-semibold">@Localizer["Item name"]</label>
                 <input class="form-control mb-3" name="Name" value="@Model.ItemForm.Name" />
-                <label class="form-label small fw-semibold">Description</label>
+                <label class="form-label small fw-semibold">@Localizer["Description"]</label>
                 <input class="form-control mb-3" name="Description" value="@Model.ItemForm.Description" />
-                <label class="form-label small fw-semibold">Price (whole VND)</label>
+                <label class="form-label small fw-semibold">@Localizer["Price (whole VND)"]</label>
                 <input class="form-control mb-3" name="Price" value="@Model.ItemForm.Price" inputmode="numeric" />
-                <button class="btn sb-btn w-100">Save item</button>
+                <button class="btn sb-btn w-100">@Localizer["Save item"]</button>
             </form>
         </div>
     </div>

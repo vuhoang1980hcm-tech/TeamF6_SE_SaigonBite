@@ -1,8 +1,8 @@
 @model EditOrderViewModel
-@{ ViewData["Title"] = "Edit order " + Model.Order.Number; }
-<a asp-action="Track" asp-route-id="@Model.Order.Id" class="small sb-green text-decoration-none">&larr; Back to order</a>
-<h1 class="sb-h1 mt-2">Edit order #@Model.Order.Number</h1>
-<p class="text-muted">You can change the items while the order is Placed. The price is recalculated with the time, hub load and rain flag stored when you ordered.</p>
+@{ ViewData["Title"] = Localizer["Edit order"].Value + " " + Model.Order.Number; }
+<a asp-action="Track" asp-route-id="@Model.Order.Id" class="small sb-green text-decoration-none">&larr; @Localizer["Back to order"]</a>
+<h1 class="sb-h1 mt-2">@Localizer["Edit order"] #@Model.Order.Number</h1>
+<p class="text-muted">@Localizer["You can change the items while the order is Placed. The price is recalculated with the time, hub load and rain flag stored when you ordered."]</p>
 
 <form asp-action="Edit" method="post">
     <input type="hidden" name="id" value="@Model.Order.Id" />
@@ -14,15 +14,15 @@
                 <div class="fs-5 fw-semibold">@m.Name</div>
                 <div class="fw-semibold">@Fmt.Vnd(m.Price)</div>
             </div>
-            <input class="form-control sb-qty" type="number" name="qty[@m.Id]" value="@Model.Qty.GetValueOrDefault(m.Id)" min="0" max="20" aria-label="Quantity of @m.Name" />
+            <input class="form-control sb-qty" type="number" name="qty[@m.Id]" value="@Model.Qty.GetValueOrDefault(m.Id)" min="0" max="20" aria-label="@Localizer["Quantity of {0}", m.Name]" />
         </div>
     }
     @if (Model.Order.VoucherId is not null)
     {
         <div class="form-check mb-3">
             <input class="form-check-input" type="checkbox" name="removeVoucher" value="true" id="rv" />
-            <label class="form-check-label" for="rv">Remove my voucher (needed if the new subtotal is below its minimum)</label>
+            <label class="form-check-label" for="rv">@Localizer["Remove my voucher (needed if the new subtotal is below its minimum)"]</label>
         </div>
     }
-    <button class="btn sb-btn px-4">Save changes</button>
+    <button class="btn sb-btn px-4">@Localizer["Save changes"]</button>
 </form>

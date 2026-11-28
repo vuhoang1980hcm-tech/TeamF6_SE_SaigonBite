@@ -1,6 +1,8 @@
 @using System.Security.Claims
+@using System.Globalization
+@inject SaigonBite.Web.Models.MessageTranslator Msg
 <!DOCTYPE html>
-<html lang="en">
+<html lang="@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,46 +16,54 @@
 <body>
 <nav class="navbar navbar-expand-md sb-nav">
     <div class="container">
-        <a class="navbar-brand sb-brand" asp-controller="Home" asp-action="Index">SaigonBite</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Menu">
+        <a class="navbar-brand sb-brand" asp-controller="Home" asp-action="Index">@Localizer["SaigonBite"]</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="@Localizer["Menu"]">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div id="mainNav" class="collapse navbar-collapse">
             <ul class="navbar-nav me-auto">
-                <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Order</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">@Localizer["Order"]</a></li>
                 @if (User.IsInRole("Customer"))
                 {
-                    <li class="nav-item"><a class="nav-link" asp-controller="Order" asp-action="MyOrders">My orders</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Order" asp-action="MyOrders">@Localizer["My orders"]</a></li>
                 }
                 @if (User.IsInRole("KitchenStaff"))
                 {
-                    <li class="nav-item"><a class="nav-link" asp-controller="Kitchen" asp-action="Index">Kitchen</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Kitchen" asp-action="Index">@Localizer["Kitchen"]</a></li>
                 }
                 @if (User.IsInRole("Shipper"))
                 {
-                    <li class="nav-item"><a class="nav-link" asp-controller="Shipper" asp-action="Index">Shipper</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Shipper" asp-action="Index">@Localizer["Shipper"]</a></li>
                 }
                 @if (User.IsInRole("Admin"))
                 {
-                    <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Hubs">Hubs</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-controller="OrdersAdmin" asp-action="Index">Orders</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-controller="Users" asp-action="Index">Users</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-controller="MenuAdmin" asp-action="Index">Menu</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-controller="Vouchers" asp-action="Index">Vouchers</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Hubs">@Localizer["Hubs"]</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="OrdersAdmin" asp-action="Index">@Localizer["Orders"]</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Users" asp-action="Index">@Localizer["Users"]</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="MenuAdmin" asp-action="Index">@Localizer["Menu"]</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Vouchers" asp-action="Index">@Localizer["Vouchers"]</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Reports" asp-action="Revenue">@Localizer["Revenue"]</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Reports" asp-action="Utilization">@Localizer["Utilization"]</a></li>
                 }
             </ul>
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                @{ var uiLang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName; var returnUrl = Context.Request.Path + Context.Request.QueryString; }
+                <form asp-controller="Language" asp-action="SetLanguage" method="post" class="m-0 btn-group btn-group-sm" role="group" aria-label="@Localizer["Language"]">
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <button name="lang" value="en" class="btn @(uiLang == "en" ? "sb-btn" : "sb-btn-outline")">EN</button>
+                    <button name="lang" value="vi" class="btn @(uiLang == "vi" ? "sb-btn" : "sb-btn-outline")">VI</button>
+                </form>
                 @if (User.Identity?.IsAuthenticated == true)
                 {
-                    <span class="small text-muted">@User.Identity.Name (@User.FindFirstValue(ClaimTypes.Role))</span>
+                    <span class="small text-muted">@User.Identity.Name (@Localizer[User.FindFirstValue(ClaimTypes.Role) ?? ""])</span>
                     <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
-                        <button class="btn btn-sm sb-btn-outline">Log out</button>
+                        <button class="btn btn-sm sb-btn-outline">@Localizer["Log out"]</button>
                     </form>
                 }
                 else
                 {
-                    <a class="btn btn-sm sb-btn-outline" asp-controller="Account" asp-action="Register">Register</a>
-                    <a class="btn btn-sm sb-btn" asp-controller="Account" asp-action="Login">Log in</a>
+                    <a class="btn btn-sm sb-btn-outline" asp-controller="Account" asp-action="Register">@Localizer["Register"]</a>
+                    <a class="btn btn-sm sb-btn" asp-controller="Account" asp-action="Login">@Localizer["Log in"]</a>
                 }
             </div>
         </div>
@@ -61,13 +71,13 @@
 </nav>
 
 <main class="container py-4">
-    @if (TempData["Ok"] is string ok) { <div class="alert alert-success">@ok</div> }
-    @if (TempData["Error"] is string err) { <div class="alert alert-danger">@err</div> }
-    @if (ViewData["Error"] is string verr) { <div class="alert alert-danger">@verr</div> }
+    @if (TempData["Ok"] is string ok) { <div class="alert alert-success">@Msg.Translate(ok)</div> }
+    @if (TempData["Error"] is string err) { <div class="alert alert-danger">@Msg.Translate(err)</div> }
+    @if (ViewData["Error"] is string verr) { <div class="alert alert-danger">@Msg.Translate(verr)</div> }
     @RenderBody()
 </main>
 
-<footer class="container pb-4 small text-muted">SAIGONBITE / HO CHI MINH CITY &middot; Freshly made. Locally delivered.</footer>
+<footer class="container pb-4 small text-muted">@Localizer["SAIGONBITE / HO CHI MINH CITY"] &middot; @Localizer["Freshly made. Locally delivered."]</footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -1,13 +1,13 @@
 @model HubsPageViewModel
-@{ ViewData["Title"] = "Hubs & capacity"; }
+@{ ViewData["Title"] = Localizer["Hubs & capacity"].Value; }
 
 <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
     <div>
-        <div class="sb-eyebrow">PLATFORM CONTROLS</div>
-        <h1 class="sb-h1">Hubs &amp; capacity</h1>
-        <p class="text-muted mb-0">Manage kitchen availability across Ho Chi Minh City.</p>
+        <div class="sb-eyebrow">@Localizer["PLATFORM CONTROLS"]</div>
+        <h1 class="sb-h1">@Localizer["Hubs"] &amp; @Localizer["capacity"]</h1>
+        <p class="text-muted mb-0">@Localizer["Manage kitchen availability across Ho Chi Minh City."]</p>
     </div>
-    <a class="btn sb-btn" asp-action="Hubs">+ Create hub</a>
+    <a class="btn sb-btn" asp-action="Hubs">@Localizer["+ Create hub"]</a>
 </div>
 
 <div class="row g-4">
@@ -16,7 +16,7 @@
             <div class="table-responsive">
                 <table class="table align-middle mb-0">
                     <thead class="sb-thead">
-                        <tr><th>Hub</th><th class="text-center">Capacity</th><th>Load</th><th>Status</th><th></th></tr>
+                        <tr><th>@Localizer["Hub"]</th><th class="text-center">@Localizer["Capacity"]</th><th>@Localizer["Load"]</th><th>@Localizer["Status"]</th><th></th></tr>
                     </thead>
                     <tbody>
                     @foreach (var h in Model.Hubs)
@@ -26,23 +26,23 @@
                             <td class="text-center">@h.Capacity</td>
                             <td>
                                 <span class="fw-semibold @(h.IsFull ? "sb-red" : "sb-green")">@Fmt.Pct(h.LoadPercent)</span>
-                                <span class="small text-muted">(@h.ActiveOrders active)</span>
+                                <span class="small text-muted">(@Localizer["{0} active", h.ActiveOrders])</span>
                             </td>
-                            <td>@(h.IsActive ? "Active" : "Inactive")</td>
+                            <td>@(h.IsActive ? Localizer["Active"] : Localizer["Inactive"])</td>
                             <td class="text-end text-nowrap">
-                                <a class="btn btn-sm sb-btn-outline" asp-action="Hubs" asp-route-editId="@h.Id">Edit</a>
+                                <a class="btn btn-sm sb-btn-outline" asp-action="Hubs" asp-route-editId="@h.Id">@Localizer["Edit"]</a>
                                 @if (h.IsActive)
                                 {
                                     <form asp-action="DeactivateHub" method="post" class="d-inline">
                                         <input type="hidden" name="id" value="@h.Id" />
-                                        <button class="btn btn-sm sb-btn-danger">Deactivate</button>
+                                        <button class="btn btn-sm sb-btn-danger">@Localizer["Deactivate"]</button>
                                     </form>
                                 }
                                 else
                                 {
                                     <form asp-action="ReactivateHub" method="post" class="d-inline">
                                         <input type="hidden" name="id" value="@h.Id" />
-                                        <button class="btn btn-sm sb-btn-outline">Reactivate</button>
+                                        <button class="btn btn-sm sb-btn-outline">@Localizer["Reactivate"]</button>
                                     </form>
                                 }
                             </td>
@@ -54,33 +54,33 @@
         </div>
 
         <div class="sb-tint rounded-3 p-4 mt-4">
-            <h2 class="h5">Global heavy-rain surcharge</h2>
-            <p class="small text-muted">Adds 10,000 VND to checkout while enabled.</p>
+            <h2 class="h5">@Localizer["Global heavy-rain surcharge"]</h2>
+            <p class="small text-muted">@Localizer["Adds 10,000 VND to checkout while enabled."]</p>
             <form asp-action="ToggleHeavyRain" method="post" class="d-flex align-items-center gap-3">
-                <button class="btn sb-btn-outline bg-white">Toggle heavy rain</button>
-                <strong class="@(Model.HeavyRain ? "sb-red" : "sb-green")">@(Model.HeavyRain ? "ON" : "OFF")</strong>
+                <button class="btn sb-btn-outline bg-white">@Localizer["Toggle heavy rain"]</button>
+                <strong class="@(Model.HeavyRain ? "sb-red" : "sb-green")">@(Model.HeavyRain ? Localizer["ON"] : Localizer["OFF"])</strong>
             </form>
         </div>
 
-        <p class="small text-muted mt-4">Quiet Kitchen &lt;30% &middot; Normal 30&ndash;89% &middot; Full &ge;90%</p>
+        <p class="small text-muted mt-4">@Localizer["Quiet Kitchen"] &lt;30% &middot; @Localizer["Normal"] 30&ndash;89% &middot; @Localizer["Full"] &ge;90%</p>
     </div>
 
     <div class="col-lg-5">
         <div class="sb-card p-4">
-            <h2 class="h4 mb-3">@(Model.Form.Id is null ? "Create hub" : "Edit hub")</h2>
+            <h2 class="h4 mb-3">@(Model.Form.Id is null ? Localizer["Create hub"] : Localizer["Edit hub"])</h2>
             <form asp-action="SaveHub" method="post">
                 <input type="hidden" name="Id" value="@Model.Form.Id" />
 
-                <label class="form-label">Hub name</label>
+                <label class="form-label">@Localizer["Hub name"]</label>
                 <input class="form-control mb-3" name="Name" value="@Model.Form.Name" />
 
-                <label class="form-label">Address</label>
+                <label class="form-label">@Localizer["Address"]</label>
                 <input class="form-control mb-3" name="Address" value="@Model.Form.Address" />
 
-                <label class="form-label">Capacity (orders)</label>
+                <label class="form-label">@Localizer["Capacity (orders)"]</label>
                 <input class="form-control mb-3" name="Capacity" value="@Model.Form.Capacity" inputmode="numeric" />
 
-                <label class="form-label">Brands operated</label>
+                <label class="form-label">@Localizer["Brands operated"]</label>
                 @foreach (var b in Model.Brands)
                 {
                     <div class="form-check">
@@ -88,7 +88,7 @@
                         <label class="form-check-label" for="brand@(b.Id)">@b.Name</label>
                     </div>
                 }
-                <button class="btn sb-btn w-100 mt-4">Save hub</button>
+                <button class="btn sb-btn w-100 mt-4">@Localizer["Save hub"]</button>
             </form>
         </div>
     </div>
