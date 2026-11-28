@@ -63,8 +63,11 @@ public sealed class FulfilmentService
     public IReadOnlyList<ShipperOption> ListShippers(Actor actor)
     {
         _auth.EnsureRole(actor, Role.Admin);
-        return _db.Users.OfType<Shipper>().Where(s => s.IsActive && s.HubId != null)
-            .Select(s => new ShipperOption(s.Id, s.FullName, s.HubId!.Value)).OrderBy(s => s.Name).ToList();
+        return _db.Users.OfType<Shipper>()
+            .Where(s => s.IsActive && s.HubId != null)
+            .OrderBy(s => s.FullName)
+            .Select(s => new ShipperOption(s.Id, s.FullName, s.HubId!.Value))
+            .ToList();
     }
 
     public void AssignShipper(Actor actor, int orderId, int shipperId)
