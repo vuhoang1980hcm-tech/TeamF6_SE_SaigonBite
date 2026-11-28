@@ -1,0 +1,74 @@
+@model RevenueViewModel
+@{
+    ViewData["Title"] = Localizer["Revenue report"].Value;
+    var r = Model.Report;
+}
+<div class="sb-eyebrow">@Localizer["REPORTS"]</div>
+<h1 class="sb-h1">@Localizer["Revenue report"]</h1>
+<p class="text-muted">@Localizer["R1: orders that are not Cancelled or Failed, by the date they were placed."]</p>
+
+<form method="get" asp-controller="Reports" asp-action="Revenue" class="sb-card p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-6 col-md-3">
+            <label class="form-label small fw-semibold" for="from">@Localizer["From"]</label>
+            <input class="form-control" type="date" id="from" name="from" value="@Model.From.ToString("yyyy-MM-dd")" />
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label small fw-semibold" for="to">@Localizer["To"]</label>
+            <input class="form-control" type="date" id="to" name="to" value="@Model.To.ToString("yyyy-MM-dd")" />
+        </div>
+        <div class="col-12 col-md-3"><button class="btn sb-btn w-100">@Localizer["Show report"]</button></div>
+    </div>
+</form>
+
+@if (r is not null)
+{
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4"><div class="sb-card sb-tint p-3"><div class="small sb-green fw-semibold">@Localizer["TOTAL REVENUE"]</div><div class="sb-total">@Fmt.Vnd(r.GrandTotal)</div></div></div>
+        <div class="col-6 col-md-4"><div class="sb-card sb-tint p-3"><div class="small sb-green fw-semibold">@Localizer["ORDERS COUNTED"]</div><div class="fs-3 fw-bold sb-green">@r.OrderCount</div></div></div>
+        <div class="col-6 col-md-4"><div class="sb-card sb-tint p-3"><div class="small sb-green fw-semibold">@Localizer["FOOD REVENUE (S - Q - V)"]</div><div class="fs-3 fw-bold sb-green">@Fmt.Vnd(r.FoodNet)</div></div></div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <div class="sb-card overflow-hidden h-100">
+                <h2 class="h5 p-3 mb-0">@Localizer["By brand category"]</h2>
+                <div class="table-responsive"><table class="table align-middle mb-0">
+                    <thead class="sb-thead"><tr><th>@Localizer["Category"]</th><th class="text-end">@Localizer["Net food amount"]</th></tr></thead>
+                    <tbody>
+                    @foreach (var row in r.ByCategory) { <tr><td>@Localizer[row.Label]</td><td class="text-end">@Fmt.Vnd(Math.Round(row.Amount, 0))</td></tr> }
+                    @if (r.ByCategory.Count == 0) { <tr><td colspan="2" class="text-muted">@Localizer["No orders in this period."]</td></tr> }
+                    </tbody>
+                </table></div>
+                <div class="small text-muted p-3">@Localizer["Each order's S - Q - V is shared over its lines in proportion to the line subtotals (A-09)."]</div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="sb-card overflow-hidden h-100">
+                <h2 class="h5 p-3 mb-0">@Localizer["By payment method"]</h2>
+                <div class="table-responsive"><table class="table align-middle mb-0">
+                    <thead class="sb-thead"><tr><th>@Localizer["Payment method"]</th><th class="text-end">@Localizer["Order totals"]</th></tr></thead>
+                    <tbody>
+                    @foreach (var row in r.ByPayment) { <tr><td>@Localizer[Ui.Method(row.Label)]</td><td class="text-end">@Fmt.Vnd(row.Amount)</td></tr> }
+                    @if (r.ByPayment.Count == 0) { <tr><td colspan="2" class="text-muted">@Localizer["No orders in this period."]</td></tr> }
+                    </tbody>
+                </table></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sb-card overflow-hidden mt-3">
+        <h2 class="h5 p-3 mb-0">@Localizer["Fees, surcharges and rounding"]</h2>
+        <div class="table-responsive"><table class="table align-middle mb-0">
+            <thead class="sb-thead"><tr><th>@Localizer["Line"]</th><th class="text-end">@Localizer["Amount"]</th></tr></thead>
+            <tbody>
+                <tr><td>@Localizer["Food revenue (S - Q - V)"]</td><td class="text-end">@Fmt.Vnd(r.FoodNet)</td></tr>
+                <tr><td>@Localizer["Delivery fees D"]</td><td class="text-end">@Fmt.Vnd(r.DeliveryFees)</td></tr>
+                <tr><td>@Localizer["Rush-hour surcharges R"]</td><td class="text-end">@Fmt.Vnd(r.RushSurcharges)</td></tr>
+                <tr><td>@Localizer["Heavy-rain surcharges R2"]</td><td class="text-end">@Fmt.Vnd(r.RainSurcharges)</td></tr>
+                <tr><td>@Localizer["Rounding to nearest 1,000 VND"]</td><td class="text-end">@Fmt.Vnd(r.Rounding)</td></tr>
+                <tr class="fw-bold"><td>@Localizer["Grand total"]</td><td class="text-end sb-green">@Fmt.Vnd(r.GrandTotal)</td></tr>
+            </tbody>
+        </table></div>
+    </div>
+}

@@ -124,3 +124,17 @@ public class AdminOrdersModel
     public IReadOnlyList<Order> Orders { get; set; } = new List<Order>();
     public IReadOnlyList<ShipperOption> Shippers { get; set; } = new List<ShipperOption>();
 }
+
+public class RevenueViewModel
+{
+    public DateTime From { get; set; }
+    public DateTime To { get; set; }
+    public RevenueReport? Report { get; set; }
+}
+
+public class UtilizationViewModel
+{
+    public DateTime From { get; set; }
+    public DateTime To { get; set; }
+    public UtilizationReport? Report { get; set; }
+}

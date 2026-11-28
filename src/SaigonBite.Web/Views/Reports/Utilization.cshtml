@@ -1,0 +1,59 @@
+@model UtilizationViewModel
+@{
+    ViewData["Title"] = Localizer["Hub utilization"].Value;
+    var r = Model.Report;
+}
+<div class="sb-eyebrow">@Localizer["REPORTS"]</div>
+<h1 class="sb-h1">@Localizer["Hub utilization"]</h1>
+<p class="text-muted">@Localizer["R2: kitchen activity per hub for orders placed in the period. Current load is live."]</p>
+
+<form method="get" asp-controller="Reports" asp-action="Utilization" class="sb-card p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-6 col-md-3">
+            <label class="form-label small fw-semibold" for="from">@Localizer["From"]</label>
+            <input class="form-control" type="date" id="from" name="from" value="@Model.From.ToString("yyyy-MM-dd")" />
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label small fw-semibold" for="to">@Localizer["To"]</label>
+            <input class="form-control" type="date" id="to" name="to" value="@Model.To.ToString("yyyy-MM-dd")" />
+        </div>
+        <div class="col-12 col-md-3"><button class="btn sb-btn w-100">@Localizer["Show report"]</button></div>
+    </div>
+</form>
+
+@if (r is not null)
+{
+    <div class="row g-3 mb-4">
+        @foreach (var h in r.Hubs)
+        {
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="sb-card sb-tint p-3 h-100">
+                    <div class="fw-semibold fs-5">@h.HubName</div>
+                    <div class="sb-green fw-semibold mb-2">@Localizer["{0} load", Fmt.Pct(h.CurrentLoadPercent)]</div>
+                    <div class="d-flex justify-content-between small"><span>@Localizer["Orders handled"]</span><strong>@h.OrdersHandled</strong></div>
+                    <div class="d-flex justify-content-between small"><span>@Localizer["Average preparation time"]</span><strong>@(h.AvgPrepMinutes is double m ? Localizer["{0} min", m.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)].Value : "-")</strong></div>
+                    <div class="d-flex justify-content-between small"><span>@Localizer["Quiet Kitchen orders"]</span><strong>@h.QuietKitchenCount</strong></div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="sb-card overflow-hidden">
+        <div class="table-responsive"><table class="table align-middle mb-0">
+            <thead class="sb-thead"><tr><th>@Localizer["Hub"]</th><th class="text-end">@Localizer["Orders handled"]</th><th class="text-end">@Localizer["Average preparation time"]</th><th class="text-end">@Localizer["Current load"]</th><th class="text-end">@Localizer["Quiet Kitchen orders"]</th></tr></thead>
+            <tbody>
+            @foreach (var h in r.Hubs)
+            {
+                <tr>
+                    <td class="fw-semibold">@h.HubName</td>
+                    <td class="text-end">@h.OrdersHandled</td>
+                    <td class="text-end">@(h.AvgPrepMinutes is double m2 ? Localizer["{0} min", m2.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)].Value : "-")</td>
+                    <td class="text-end">@Fmt.Pct(h.CurrentLoadPercent)</td>
+                    <td class="text-end">@h.QuietKitchenCount</td>
+                </tr>
+            }
+            </tbody>
+        </table></div>
+        <div class="small text-muted p-3">@Localizer["Orders handled = orders that reached Confirmed. Average preparation time = Ready minus Confirmed, only for orders that reached Ready."]</div>
+    </div>
+}
