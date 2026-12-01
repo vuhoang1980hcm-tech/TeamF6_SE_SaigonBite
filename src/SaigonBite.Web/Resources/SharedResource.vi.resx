@@ -144,7 +144,7 @@
   <data name="Failed delivery recorded." xml:space="preserve"><value>Đã ghi nhận giao hàng thất bại.</value></data>
   <data name="Fees, surcharges and rounding" xml:space="preserve"><value>Phí, phụ phí và làm tròn</value></data>
   <data name="Fixed amount (VND)" xml:space="preserve"><value>Số tiền cố định (VND)</value></data>
-  <data name="Food revenue (S - Q - V)" xml:space="preserve"><value>Doanh thu món ăn (S - Q - V)</value></data>
+  <data name="Food revenue, net (S - Q - V)" xml:space="preserve"><value>Doanh thu món ăn thuần (S - Q - V)</value></data>
   <data name="Foreign tourist" xml:space="preserve"><value>Du khách nước ngoài</value></data>
   <data name="Freshly made. Locally delivered." xml:space="preserve"><value>Làm mới mỗi ngày. Giao tận nơi.</value></data>
   <data name="From" xml:space="preserve"><value>Từ</value></data>
@@ -393,12 +393,11 @@
   <data name="Your role is not allowed to use this page." xml:space="preserve"><value>Vai trò của bạn không được phép dùng trang này.</value></data>
   <data name="brands" xml:space="preserve"><value>thương hiệu</value></data>
   <data name="by {0}" xml:space="preserve"><value>bởi {0}</value></data>
-  <data name="capacity" xml:space="preserve"><value>sức chứa</value></data>
-  <data name="customer" xml:space="preserve"><value>khách hàng</value></data>
+  <data name="customer:" xml:space="preserve"><value>khách hàng:</value></data>
   <data name="e.g. Vietnamese noodles" xml:space="preserve"><value>ví dụ: Món nước Việt Nam</value></data>
   <data name="max" xml:space="preserve"><value>tối đa</value></data>
-  <data name="password" xml:space="preserve"><value>mật khẩu</value></data>
-  <data name="tourist" xml:space="preserve"><value>du khách</value></data>
+  <data name="password:" xml:space="preserve"><value>mật khẩu:</value></data>
+  <data name="tourist:" xml:space="preserve"><value>du khách:</value></data>
   <data name="{0} active" xml:space="preserve"><value>{0} đang xử lý</value></data>
   <data name="{0} assigned orders" xml:space="preserve"><value>{0} đơn được giao</value></data>
   <data name="{0} is not offered to this customer group." xml:space="preserve"><value>{0} không dành cho nhóm khách hàng này.</value></data>

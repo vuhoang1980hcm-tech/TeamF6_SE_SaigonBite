@@ -144,7 +144,7 @@
   <data name="Failed delivery recorded." xml:space="preserve"><value>Failed delivery recorded.</value></data>
   <data name="Fees, surcharges and rounding" xml:space="preserve"><value>Fees, surcharges and rounding</value></data>
   <data name="Fixed amount (VND)" xml:space="preserve"><value>Fixed amount (VND)</value></data>
-  <data name="Food revenue (S - Q - V)" xml:space="preserve"><value>Food revenue (S - Q - V)</value></data>
+  <data name="Food revenue, net (S - Q - V)" xml:space="preserve"><value>Food revenue, net (S - Q - V)</value></data>
   <data name="Foreign tourist" xml:space="preserve"><value>Foreign tourist</value></data>
   <data name="Freshly made. Locally delivered." xml:space="preserve"><value>Freshly made. Locally delivered.</value></data>
   <data name="From" xml:space="preserve"><value>From</value></data>
@@ -393,12 +393,11 @@
   <data name="Your role is not allowed to use this page." xml:space="preserve"><value>Your role is not allowed to use this page.</value></data>
   <data name="brands" xml:space="preserve"><value>brands</value></data>
   <data name="by {0}" xml:space="preserve"><value>by {0}</value></data>
-  <data name="capacity" xml:space="preserve"><value>capacity</value></data>
-  <data name="customer" xml:space="preserve"><value>customer</value></data>
+  <data name="customer:" xml:space="preserve"><value>customer:</value></data>
   <data name="e.g. Vietnamese noodles" xml:space="preserve"><value>e.g. Vietnamese noodles</value></data>
   <data name="max" xml:space="preserve"><value>max</value></data>
-  <data name="password" xml:space="preserve"><value>password</value></data>
-  <data name="tourist" xml:space="preserve"><value>tourist</value></data>
+  <data name="password:" xml:space="preserve"><value>password:</value></data>
+  <data name="tourist:" xml:space="preserve"><value>tourist:</value></data>
   <data name="{0} active" xml:space="preserve"><value>{0} active</value></data>
   <data name="{0} assigned orders" xml:space="preserve"><value>{0} assigned orders</value></data>
   <data name="{0} is not offered to this customer group." xml:space="preserve"><value>{0} is not offered to this customer group.</value></data>
