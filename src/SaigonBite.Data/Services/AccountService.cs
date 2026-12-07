@@ -92,6 +92,7 @@ public sealed class AccountService
         user.PasswordHash = PasswordHasher.Hash(password!);
         _db.Users.Add(user);
         _db.SaveChanges();
+        if (user is Shipper { HubId: int newHub }) ShipperDispatch.AssignWaitingOrders(_db, newHub);
         return user;
     }
 
@@ -110,6 +111,7 @@ public sealed class AccountService
         user.FullName = fullName!.Trim();
         if (user is HubStaff staff) staff.HubId = RequireHub(hubId);
         _db.SaveChanges();
+        if (user is Shipper { IsActive: true, HubId: int movedHub }) ShipperDispatch.AssignWaitingOrders(_db, movedHub);
     }
 
     /// <summary>Soft delete. A deactivated user cannot log in; past orders keep their link (FR4). Open work blocks it (A-08).</summary>
@@ -134,7 +136,9 @@ public sealed class AccountService
     public void Reactivate(Actor actor, int userId)
     {
         _auth.EnsureRole(actor, Role.Admin);
-        _db.Users.Single(u => u.Id == userId).IsActive = true;
+        var user = _db.Users.Single(u => u.Id == userId);
+        user.IsActive = true;
         _db.SaveChanges();
+        if (user is Shipper { HubId: int backHub }) ShipperDispatch.AssignWaitingOrders(_db, backHub);
     }
 }
