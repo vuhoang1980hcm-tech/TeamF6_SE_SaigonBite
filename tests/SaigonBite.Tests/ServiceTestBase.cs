@@ -33,7 +33,7 @@ public abstract class ServiceTestBase : DbTestBase
         LoadSvc = new HubLoadService(Db);
         var settings = new SettingsService(Db, Auth);
         Orders = new OrderService(Db, new PricingService(), LoadSvc, settings, Registry, Sm, Clock, Auth);
-        Fulfil = new FulfilmentService(Db, Sm, Clock, Auth, LoadSvc);
+        Fulfil = new FulfilmentService(Db, Sm, Clock, Auth, LoadSvc, Registry);
         Accounts = new AccountService(Db, Auth);
     }
 
