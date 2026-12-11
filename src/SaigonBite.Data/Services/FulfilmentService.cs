@@ -1,7 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using SaigonBite.Core.Domain;
 using SaigonBite.Core.Orders;
-using SaigonBite.Core.Payments;
 using SaigonBite.Core.Pricing;
 using SaigonBite.Core.Shared;
 using SaigonBite.Core.Accounts;
@@ -20,11 +19,9 @@ public sealed class FulfilmentService
     private readonly IClock _clock;
     private readonly AuthorizationService _auth;
     private readonly HubLoadService _load;
-    private readonly PaymentMethodRegistry? _payments;
 
-    public FulfilmentService(AppDbContext db, OrderStateMachine sm, IClock clock, AuthorizationService auth, HubLoadService load,
-                             PaymentMethodRegistry? payments = null)
-    { _db = db; _sm = sm; _clock = clock; _auth = auth; _load = load; _payments = payments; }
+    public FulfilmentService(AppDbContext db, OrderStateMachine sm, IClock clock, AuthorizationService auth, HubLoadService load)
+    { _db = db; _sm = sm; _clock = clock; _auth = auth; _load = load; }
 
     private Order Load(int id) => _db.Orders
         .Include(o => o.Customer).Include(o => o.Payment).Include(o => o.History)
@@ -108,22 +105,11 @@ public sealed class FulfilmentService
         _db.SaveChanges();
     }
 
-    /// <summary>
-    /// A-02 (revised): a failed delivery stores the reason, and an online-paid order is refunded in full (simulated),
-    /// like a cancellation (BR16). A Cash on Delivery order has nothing to refund because no cash was collected.
-    /// </summary>
+    /// <summary>A-02: failed delivery stores the reason; online payments are not refunded automatically.</summary>
     public void ReportFailed(Actor actor, int orderId, string? reason)
     {
         var o = Load(orderId);
         _sm.Transition(o, OrderStatus.Failed, actor, _clock.Now, reason);
-
-        if (_payments is not null && o.Payment is { Status: PaymentStatus.Paid } payment)
-        {
-            var method = _payments.Resolve(o.PaymentMethodCode, o.Customer!.CustomerType, o.Total);
-            var refund = method.Refund(payment.Amount);
-            payment.Status = refund.Status;
-            payment.RefundedAmount = payment.Amount;
-        }
         _db.SaveChanges();
     }
 }

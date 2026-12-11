@@ -1,5 +1,5 @@
-using SaigonBite.Core.Domain;
 using SaigonBite.Core.Orders;
+using SaigonBite.Core.Domain;
 using SaigonBite.Core.Payments;
 using SaigonBite.Data.Services;
 using Microsoft.EntityFrameworkCore;
@@ -102,7 +102,7 @@ public class FulfilmentServiceTests : ServiceTestBase
     }
 
     [Fact]
-    public void T93_A02_Failed_Delivery_Stores_Reason_And_Refunds_Online_Payment()
+    public void T93_A02_Failed_Delivery_Stores_Reason_And_Keeps_Online_Payment()
     {
         var o = Place(LocalActor);
         var kitchen = KitchenOf(D1); var shipper = ShipperOf(D1);
@@ -114,8 +114,7 @@ public class FulfilmentServiceTests : ServiceTestBase
         var saved = Reload(o.Id);
         Assert.Equal(OrderStatus.Failed, saved.Status);
         Assert.Equal("Customer unreachable", saved.History.Last().Reason);
-        Assert.Equal(PaymentStatus.Refunded, saved.Payment!.Status);   // A-02 revised: refunded in full
-        Assert.Equal(saved.Payment.Amount, saved.Payment.RefundedAmount);
+        Assert.Equal(PaymentStatus.Paid, saved.Payment!.Status);     // no refund
     }
 
     [Fact]
