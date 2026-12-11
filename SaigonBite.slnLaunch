@@ -1,0 +1,11 @@
+[
+  {
+    "Name": "SaigonBite.Web",
+    "Projects": [
+      {
+        "Path": "src\\SaigonBite.Web\\SaigonBite.Web.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
