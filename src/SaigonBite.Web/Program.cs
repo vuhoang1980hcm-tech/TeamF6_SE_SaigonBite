@@ -10,6 +10,7 @@ using SaigonBite.Core.Shared;
 using SaigonBite.Data;
 using SaigonBite.Data.Services;
 using SaigonBite.Web.Models;
+using SaigonBite.Web.Infrastructure;
 
 // Decimal inputs such as "4.2" km must parse the same way on every PC, whatever its regional settings.
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
@@ -50,7 +51,13 @@ builder.Services.AddScoped<VoucherService>();
 builder.Services.AddScoped<ReportService>();
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(o => { o.LoginPath = "/Account/Login"; o.AccessDeniedPath = "/Account/Denied"; });
+    .AddCookie(o =>
+    {
+        o.LoginPath = "/Account/Login";
+        o.AccessDeniedPath = "/Account/Denied";
+        // One login per browser tab instead of one per browser (see TabScopedCookieManager).
+        o.CookieManager = new TabScopedCookieManager();
+    });
 
 var app = builder.Build();
 
