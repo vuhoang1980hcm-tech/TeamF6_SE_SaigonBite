@@ -50,12 +50,8 @@ public sealed class FulfilmentService
     {
         var o = Load(orderId);
         _sm.Transition(o, OrderStatus.Ready, actor, _clock.Now);
-        var best = _db.Users.OfType<Shipper>()
-            .Where(s => s.IsActive && s.HubId == o.HubId).OrderBy(s => s.Id).ToList()
-            .Select(s => new { s.Id, N = _db.Orders.Count(x => x.AssignedShipperId == s.Id &&
-                    (x.Status == OrderStatus.Ready || x.Status == OrderStatus.OutForDelivery)) })
-            .OrderBy(x => x.N).ThenBy(x => x.Id).FirstOrDefault();
-        o.AssignedShipperId = best?.Id;
+        // Null when the hub has no active shipper yet; ShipperDispatch.AssignWaitingOrders fills it in later.
+        o.AssignedShipperId = ShipperDispatch.PickShipper(_db, o.HubId);
         _db.SaveChanges();
     }
 
@@ -86,6 +82,8 @@ public sealed class FulfilmentService
     {
         _auth.EnsureRole(actor, Role.Shipper);
         var me = _db.Users.OfType<Shipper>().Single(s => s.Id == actor.UserId);
+        // Safety net: orders that were Ready before any shipper existed at this hub get assigned now.
+        if (me.IsActive && me.HubId is int myHub) ShipperDispatch.AssignWaitingOrders(_db, myHub);
         var hubName = _db.Hubs.Where(h => h.Id == me.HubId).Select(h => h.Name).FirstOrDefault() ?? "";
         var mine = _db.Orders.Include(o => o.Customer).Include(o => o.Payment).Where(o => o.AssignedShipperId == actor.UserId);
         var active = mine.Where(o => o.Status == OrderStatus.Ready || o.Status == OrderStatus.OutForDelivery).OrderBy(o => o.PlacedAt).ToList();
